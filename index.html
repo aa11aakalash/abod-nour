@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى نور — هدية رأس السنة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #12080d;
+      --surface: rgba(30, 13, 21, 0.88);
+      --surface-2: rgba(54, 21, 37, 0.84);
+      --text: #fff4f8;
+      --muted: #e6bfd0;
+      --accent: #ff7eb6;
+      --accent-strong: #ff4794;
+      --accent-light: #ffc9e0;
+      --accent-soft: rgba(255, 126, 182, 0.15);
+      --border: rgba(255, 196, 220, 0.22);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+    }
+
+    body.light {
+      --bg: #fff5f8;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-2: rgba(255, 232, 242, 0.9);
+      --text: #3b1526;
+      --muted: #8a4e69;
+      --accent: #df4382;
+      --accent-strong: #c62467;
+      --accent-light: #ff88b8;
+      --accent-soft: rgba(223, 67, 130, 0.11);
+      --border: rgba(223, 67, 130, 0.2);
+      --shadow: 0 18px 42px rgba(198, 36, 103, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(255, 71, 148, 0.22), transparent 38%),
+        radial-gradient(circle at 86% 18%, rgba(255, 198, 221, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(255, 126, 182, 0.16), transparent 46%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .progress-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 4px; z-index: 100; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-strong), var(--accent), var(--accent-light)); }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner { max-width: 1180px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { font-family: "Amiri", serif; font-size: 1.32rem; font-weight: 700; color: var(--accent); }
+    .nav-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 7px 14px; border-radius: 999px; font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    }
+    .btn.is-active { background: linear-gradient(135deg, var(--accent-strong), var(--accent)); color: #fff; border-color: transparent; }
+
+    .view-screen { display: none; position: relative; z-index: 2; }
+    body[data-view="intro"] #introScreen { display: flex; }
+    body[data-view="letter1"] #letter1Screen { display: block; }
+    body[data-view="letter2"] #letter2Screen { display: block; }
+    body[data-view="promise"] #promiseScreen { display: block; }
+
+    .intro-screen { min-height: calc(100vh - 76px); align-items: center; justify-content: center; padding: 28px 18px; }
+    .intro-card { max-width: 1020px; width: 100%; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 32px; padding: 42px 28px; box-shadow: var(--shadow); }
+    .badge { display: inline-block; padding: 6px 16px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--border); color: var(--accent-light); font-size: 0.88rem; font-weight: 700; margin-bottom: 14px; }
+    .intro-card h1 { margin: 0 0 12px; font-family: "Amiri", serif; font-size: clamp(2.1rem, 5vw, 3.2rem); color: var(--accent-light); }
+    .intro-message { margin: 0 auto 28px; max-width: 660px; font-size: 1.06rem; }
+
+    .intro-boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .intro-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 22px; padding: 18px 16px; }
+    .intro-box-title { margin: 0 0 6px; font-family: "Amiri", serif; font-size: 1.4rem; color: var(--accent-light); }
+    .intro-box p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+
+    .lock-card { max-width: 640px; margin: 0 auto 28px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 24px; padding: 24px 20px; text-align: right; }
+    .lock-title { margin: 0 0 14px; text-align: center; font-family: "Amiri", serif; font-size: 1.55rem; color: var(--accent-light); }
+    .countdown-box { margin: 0 auto 16px; padding: 14px 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); text-align: center; }
+    .countdown-label { margin: 0 0 10px; font-size: 0.9rem; font-weight: 700; color: var(--accent-light); }
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .countdown-cell { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 8px 6px; }
+    .countdown-num { display: block; font-family: "Amiri", serif; font-size: 1.5rem; font-weight: 700; }
+    .countdown-unit { font-size: 0.76rem; color: var(--muted); }
+
+    .lock-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .lock-field label { display: block; font-size: 0.92rem; font-weight: 700; margin-bottom: 6px; }
+    .lock-input { width: 100%; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; }
+    .lock-actions { margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .lock-status { min-height: 24px; font-size: 0.93rem; font-weight: 700; color: var(--accent-light); text-align: center; }
+
+    .cta-btn { border: none; border-radius: 999px; padding: 14px 40px; background: linear-gradient(135deg, var(--accent-strong), var(--accent)); color: #fff; font-family: "Amiri", serif; font-size: 1.45rem; font-weight: 700; cursor: pointer; }
+    .cta-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .secondary-btn { border: 1px solid var(--border); border-radius: 999px; padding: 11px 24px; background: var(--surface-2); color: var(--text); font-family: "Cairo", sans-serif; font-size: 0.93rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+
+    .hero { max-width: 1020px; margin: 28px auto 24px; padding: 34px 24px; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 28px; box-shadow: var(--shadow); }
+    .hero h1 { margin: 0; font-family: "Amiri", serif; font-size: clamp(2.4rem, 5.5vw, 3.6rem); color: var(--accent-light); }
+    .gift-subtitle { margin: 8px 0 0; font-family: "Amiri", serif; font-size: clamp(1.65rem, 3.8vw, 2.35rem); color: var(--accent); }
+    .main-wrap { max-width: 1020px; margin: 0 auto 70px; padding: 0 20px; }
+    .nav-bar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+
+    .letter-flow-heading { margin: 0 0 24px; text-align: center; font-family: "Amiri", serif; font-size: clamp(1.8rem, 3.8vw, 2.35rem); color: var(--accent-light); }
+    .flow-entry { padding: 22px 0; }
+    .flow-entry + .flow-entry { border-top: 1px solid var(--border); }
+    .entry-title { margin: 0 0 10px; text-align: center; font-size: 1.08rem; font-weight: 700; color: var(--accent-light); display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .date-tag { font-size: 0.78rem; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); }
+    .entry-text { margin: 0 auto; max-width: 860px; white-space: pre-line; text-align: right; }
+
+    .preview-section { margin-top: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 28px; padding: 28px 22px; box-shadow: var(--shadow); }
+    .preview-heading { margin: 0 0 8px; text-align: center; font-family: "Amiri", serif; font-size: clamp(1.75rem, 3.8vw, 2.3rem); color: var(--accent-light); }
+    .preview-sub { margin: 0 0 20px; text-align: center; color: var(--muted); font-size: 0.94rem; }
+
+    .first-cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .first-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 22px; padding: 18px; cursor: pointer; }
+    .first-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .first-card-title { margin: 0; font-family: "Amiri", serif; font-size: 1.4rem; color: var(--accent-light); }
+    .first-card-body { margin: 0; display: none; }
+    .first-card.is-open .first-card-body { display: block; }
+
+    .album-toolbar { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+    .album-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .polaroid-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 22px; padding: 12px 12px 16px; }
+    .album-thumb-btn { border: none; padding: 0; background: transparent; cursor: pointer; width: 100%; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; display: block; }
+    .album-thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .album-caption { padding: 12px 6px 4px; font-family: "Amiri", serif; font-size: 1.2rem; font-weight: 700; text-align: center; }
+    .album-meta { font-size: 0.78rem; color: var(--muted); text-align: center; }
+    .album-status { margin-top: 12px; text-align: center; font-size: 0.88rem; color: var(--accent-light); }
+
+    .lightbox-modal { position: fixed; inset: 0; z-index: 200; background: rgba(12, 4, 10, 0.88); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .lightbox-modal.is-open { display: flex; }
+    .lightbox-box { max-width: 720px; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 26px; padding: 18px; text-align: center; }
+    .lightbox-box img { width: 100%; max-height: 68vh; object-fit: contain; border-radius: 18px; }
+    .lightbox-actions { margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    .next-step-wrap { margin-top: 30px; text-align: center; padding: 26px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 26px; }
+    .promise-section { background: var(--surface); border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 28px; padding: 30px 24px; }
+    .promise-top-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 22px; padding: 22px 20px; text-align: center; margin-bottom: 20px; }
+    .promise-top-box h2 { margin: 0 0 8px; font-family: "Amiri", serif; font-size: clamp(1.85rem, 4vw, 2.5rem); color: var(--accent-light); }
+    .vow-list { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; }
+    .vow-label { background: var(--accent-soft); border: 1px solid var(--border); border-radius: 18px; padding: 15px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; font-weight: 700; cursor: pointer; }
+    .vow-checkbox { width: 24px; height: 24px; accent-color: var(--accent-strong); }
+    .promise-question { background: var(--surface-2); border: 1px solid var(--border); border-radius: 22px; padding: 22px 20px; text-align: center; }
+    .choices-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .choice-pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-weight: 700; cursor: pointer; }
+    .promise-textarea { width: 100%; max-width: 780px; min-height: 115px; border-radius: 18px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 14px 16px; font-family: inherit; }
+    .submit-row { margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .save-status { font-size: 0.95rem; font-weight: 700; color: var(--accent-light); min-height: 24px; }
+    footer { text-align: center; color: var(--muted); padding: 18px 16px 54px; }
+
+    @media (max-width: 900px) {
+      .intro-boxes, .lock-grid, .first-cards-grid, .album-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-view="intro">
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">إلى نور • 2027</div>
+      <nav class="nav-pills">
+        <button class="btn is-active" type="button" data-go-view="intro">المقدمة</button>
+        <button class="btn" type="button" data-go-view="letter1">الرسالة الأولى</button>
+        <button class="btn" type="button" data-go-view="letter2">الرسالة الثانية</button>
+        <button class="btn" type="button" data-go-view="promise">صفحة الوعود</button>
+      </nav>
+      <button class="btn" id="themeToggle" type="button">تبديل الإضاءة</button>
+    </div>
+  </header>
+
+  <section class="view-screen intro-screen" id="introScreen">
+    <div class="intro-card">
+      <div class="badge">هدية رأس السنة • 2027</div>
+      <h1>رسالة من القلب إلى نور</h1>
+      <p class="intro-message">
+        يا نور... قبل ما تفتحي الرسالة، حبيت أتركلك هالمقدمة الصغيرة من القلب. هالصفحة جمعت فيها أشهر من الكلام والذكريات والعتب والحب، كتبتها لأني كنت واثق إنو رح نكمل ونفوت السنة الجديدة سوا.
+      </p>
+
+      <div class="intro-boxes">
+        <div class="intro-box"><h2 class="intro-box-title">ترتيب زمني</h2><p>الفقرات مرتبة حسب التواريخ والمراحل.</p></div>
+        <div class="intro-box"><h2 class="intro-box-title">عناوين الفقرات</h2><p>كل فقرة مسبوقة بعنوان واضح.</p></div>
+        <div class="intro-box"><h2 class="intro-box-title">سؤال وشروط ووعود</h2><p>صفحة مستقلة للوعود في النهاية.</p></div>
+      </div>
+
+      <form class="lock-card" id="lockForm" novalidate>
+        <h2 class="lock-title">قفل فتح الرسالة</h2>
+        <div class="countdown-box" id="canadaCountdownBox">
+          <p class="countdown-label" id="canadaCountdownLabel">العدّاد التنازلي لأول يوم برأس السنة (بتوقيت كندا)</p>
+          <div class="countdown-grid">
+            <div class="countdown-cell"><span class="countdown-num" id="cdDays">00</span><span class="countdown-unit">أيام</span></div>
+            <div class="countdown-cell"><span class="countdown-num" id="cdHours">00</span><span class="countdown-unit">ساعات</span></div>
+            <div class="countdown-cell"><span class="countdown-num" id="cdMinutes">00</span><span class="countdown-unit">دقائق</span></div>
+            <div class="countdown-cell"><span class="countdown-num" id="cdSeconds">00</span><span class="countdown-unit">ثوانٍ</span></div>
+          </div>
+        </div>
+        <div class="lock-grid">
+          <div class="lock-field">
+            <label for="senderNameInput">اسمك</label>
+            <input type="text" id="senderNameInput" class="lock-input" placeholder="نور الدروبي" required />
+          </div>
+          <div class="lock-field">
+            <label for="confessionDateInput">متى اعترفتلك؟</label>
+            <input type="text" id="confessionDateInput" class="lock-input" placeholder="2026/6/6" required />
+          </div>
+        </div>
+        <div class="lock-actions">
+          <button type="submit" class="secondary-btn" id="unlockBtn">تحقق وافتح القفل</button>
+          <p class="lock-status" id="lockStatus" role="status"></p>
+        </div>
+      </form>
+
+      <button type="button" class="cta-btn" id="openLetterBtn" disabled>افتح الرسالة الآن</button>
+    </div>
+  </section>
+
+  <div class="view-screen" id="letter1Screen">
+    <section class="hero"><h1>إلى نور</h1><div class="gift-subtitle">هدية رأس السنة</div></section>
+    <main class="main-wrap">
+      <div class="nav-bar-row">
+        <button type="button" class="secondary-btn" data-go-view="intro">العودة للمقدمة</button>
+        <button type="button" class="secondary-btn" data-go-view="letter2">انتقل إلى الرسالة الثانية</button>
+      </div>
+      <section class="letter-flow">
+        <h2 class="letter-flow-heading">الرسالة الأولى</h2>
+        <div id="letter1Container"></div>
+      </section>
+      <div class="next-step-wrap"><button type="button" class="cta-btn" data-go-view="letter2">انتقل إلى الرسالة الثانية</button></div>
+    </main>
+    <footer>كل عام وأنتِ بخير يا نور — 2027 💗</footer>
+  </div>
+
+  <div class="view-screen" id="letter2Screen">
+    <section class="hero"><h1>الرسالة الثانية</h1><div class="gift-subtitle">من القلب إلى نور • 2027</div></section>
+    <main class="main-wrap">
+      <div class="nav-bar-row">
+        <button type="button" class="secondary-btn" data-go-view="letter1">العودة إلى الرسالة الأولى</button>
+        <button type="button" class="secondary-btn" data-go-view="promise">الانتقال إلى صفحة الوعود</button>
+      </div>
+      <section class="letter-flow">
+        <h2 class="letter-flow-heading">مقاطع الرسالة الثانية</h2>
+        <div id="letter2Container"></div>
+      </section>
+
+      <section class="preview-section">
+        <h2 class="preview-heading">بطاقات «أول مرة»</h2>
+        <p class="preview-sub">اضغطي على كل بطاقة لتفتحي الكلام اللي جواتها.</p>
+        <div class="first-cards-grid" id="firstCardsGrid"></div>
+      </section>
+
+      <section class="preview-section">
+        <h2 class="preview-heading">ألبوم صور التذكار</h2>
+        <p class="preview-sub">ضع الصور الخمسة باسم photo1.jpeg إلى photo5.jpeg بجانب index.html.</p>
+        <div class="album-toolbar">
+          <label class="secondary-btn" for="albumUploadInput">إضافة صور نور من الجهاز</label>
+          <input type="file" id="albumUploadInput" accept="image/*" multiple hidden />
+          <button type="button" class="btn" id="resetAlbumBtn">العودة للصور الثابتة</button>
+        </div>
+        <div class="album-grid" id="albumGrid"></div>
+        <p class="album-status" id="albumStatus"></p>
+      </section>
+
+      <div class="next-step-wrap"><button type="button" class="cta-btn" data-go-view="promise">الانتقال إلى صفحة الوعود</button></div>
+    </main>
+    <footer>كل عام وأنتِ بخير يا نور — 2027 💗</footer>
+  </div>
+
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="lightbox-box">
+      <img id="lightboxImg" src="" alt="صورة تذكارية" />
+      <p class="album-caption" id="lightboxCaption"></p>
+      <div class="lightbox-actions">
+        <button type="button" class="secondary-btn" id="prevPhotoBtn">السابقة</button>
+        <button type="button" class="secondary-btn" id="nextPhotoBtn">التالية</button>
+        <button type="button" class="btn" id="closeLightboxBtn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="view-screen" id="promiseScreen">
+    <section class="hero"><h1>صفحة الوعود</h1><div class="gift-subtitle">بداية جديدة • 2027</div></section>
+    <main class="main-wrap">
+      <div class="nav-bar-row">
+        <button type="button" class="secondary-btn" data-go-view="letter2">العودة إلى الرسالة الثانية</button>
+        <button type="button" class="secondary-btn" data-go-view="intro">العودة للمقدمة</button>
+      </div>
+      <form id="promiseForm" class="promise-section" action="https://formspree.io/f/mqpblpve" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="وعد نور 💌" />
+        <input type="hidden" name="sender_name" id="f_senderName" />
+        <div class="promise-top-box"><h2>صفحة الوعد يا نور</h2><p>هذا الوعد اللي بدي جد توفيه وما ترجعي عنه لو شو ما صار.</p></div>
+        <ul class="vow-list">
+          <li><label class="vow-label" for="p1"><span>1. وعد رح نمشي ع كلامنا نحنا الاثنين</span><input class="vow-checkbox" type="checkbox" id="p1" /></label></li>
+          <li><label class="vow-label" for="p2"><span>2. وعد قبل اي غلط نحنا منعرفو ما نوقع فيه</span><input class="vow-checkbox" type="checkbox" id="p2" /></label></li>
+          <li><label class="vow-label" for="p3"><span>3. وعد نضل متمسكين ببعضنا وكل واحد يحافظ ع ثاني</span><input class="vow-checkbox" type="checkbox" id="p3" /></label></li>
+        </ul>
+        <div class="promise-question">
+          <h3>سؤال</h3>
+          <p>انتي راضية نسكر كل شي قديم ونفتح صفحة جديدة مع بعضنا؟</p>
+          <div class="choices-row">
+            <label class="choice-pill"><input type="radio" name="newPage" value="نعم، راضية" required /><span>نعم، راضية</span></label>
+            <label class="choice-pill"><input type="radio" name="newPage" value="بدي وقت أفكر" /><span>بدي وقت أفكر</span></label>
+          </div>
+          <textarea id="promiseText" name="وعد_نور" class="promise-textarea" placeholder="اكتبي وعدك هون يقلبي" required></textarea>
+          <div class="submit-row">
+            <button type="submit" class="cta-btn" id="submitPromiseBtn">حفظ الوعد عند عبدالله</button>
+            <p class="save-status" id="promiseStatus"></p>
+          </div>
+        </div>
+      </form>
+    </main>
+    <footer>كل عام وأنتِ بخير يا نور — 2027 💗</footer>
+  </div>
+
+  <script>
+    (function () {
+      const CONFIG = {
+        formspreeEndpoint: "https://formspree.io/f/mqpblpve",
+        expectedName: "نور الدروبي",
+        canadaTimeZone: "America/Toronto",
+        expectedConfessionDates: ["2026/6/6", "6/6/2026", "2026-6-6", "6-6-2026", "06/06/2026", "2026/06/06"]
+      };
+
+      const letter1 = [
+        { dateLabel: "21/9", title: "البداية والرجوع", text: "بلشت اكتب هل حكي من بعد ما رجعنا مع بعض ورجعنا حكينا، وكنت واثق إنو رح نكمل ونفوت السنة الجديدة سوا." },
+        { dateLabel: "28/12", title: "ليش حبيتك؟", text: "حبيتك يا نور من أول ما شفتك، ووجودك غير فيي أشياء كثيرة وما بشوف غيرك." },
+        { dateLabel: "1/1/2027", title: "بداية السنة الجديدة", text: "كل عام وأنتِ بخير يا قلبي، نفتح صفحة جديدة مليانة راحة وحب." }
+      ];
+
+      const letter2 = [
+        { title: "الصدق والاحتواء", text: "أغلاطنا نتعلم منها وما نتركها تطول، والباب دايماً مفتوح للحكي والصلح." },
+        { title: "التمسك بالبقاء", text: "مهما صار، أنا معك وبدي إياكي لبداية سنة جديدة أحلى." }
+      ];
+
+      document.getElementById("letter1Container").innerHTML = letter1.map(e =>
+        `<article class="flow-entry"><h3 class="entry-title"><span>${e.title}</span><span class="date-tag">${e.dateLabel}</span></h3><p class="entry-text">${e.text}</p></article>`
+      ).join("");
+
+      document.getElementById("letter2Container").innerHTML = letter2.map((e, i) =>
+        `<article class="flow-entry"><h3 class="entry-title"><span>${e.title}</span><span class="date-tag">فقرة ${i + 1}</span></h3><p class="entry-text">${e.text}</p></article>`
+      ).join("");
+
+      const cardsData = [
+        { badge: "البداية", title: "أول إحساس", text: "رتحت لما شفتك وطمنت إنو في أمل أخدك." },
+        { badge: "6/6/2026", title: "أول اعتراف", text: "أول ما اعترفت وحبيت كون صريح معك." },
+        { badge: "تلميح", title: "ذكرى عالقة", text: "لما بلشتي تلمحي بكل عفوية." },
+        { badge: "نور", title: "أحلى شي بحبو فيكي", text: "ضحكتك وعيونك وكل تفصيل فيكي." }
+      ];
+
+      const firstCardsGrid = document.getElementById("firstCardsGrid");
+      cardsData.forEach((c, idx) => {
+        const el = document.createElement("article");
+        el.className = idx === 0 ? "first-card is-open" : "first-card";
+        el.innerHTML = `<div class="first-card-top"><h3 class="first-card-title">${c.title}</h3><span class="date-tag">${c.badge}</span></div><p class="first-card-body">${c.text}</p>`;
+        el.addEventListener("click", () => el.classList.toggle("is-open"));
+        firstCardsGrid.appendChild(el);
+      });
+
+      const DEFAULT_PHOTOS = [
+        { src: "photo1.jpeg", caption: "أقرب بوسة منك يا نور" },
+        { src: "photo2.jpeg", caption: "ضحكتك اللي بتطمن قلبي" },
+        { src: "photo3.jpeg", caption: "النظارة والنظرة اللي ما بتتنسى" },
+        { src: "photo4.jpeg", caption: "تفاصيلك الصغيرة كلها حلوة" },
+        { src: "photo5.jpeg", caption: "أحلى طول فسا وأجمل عفوية" }
+      ];
+
+      let photos = DEFAULT_PHOTOS.map(p => ({ ...p }));
+      let activeIdx = 0;
+      const albumGrid = document.getElementById("albumGrid");
+      const albumStatus = document.getElementById("albumStatus");
+      const lightboxModal = document.getElementById("lightboxModal");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxCaption = document.getElementById("lightboxCaption");
+
+      function openLightbox(i) {
+        activeIdx = (i + photos.length) % photos.length;
+        lightboxImg.src = photos[activeIdx].src;
+        lightboxCaption.textContent = photos[activeIdx].caption;
+        lightboxModal.classList.add("is-open");
+      }
+
+      function renderAlbum() {
+        albumGrid.innerHTML = "";
+        photos.forEach((p, i) => {
+          const card = document.createElement("article");
+          card.className = "polaroid-card";
+          card.innerHTML = `<button type="button" class="album-thumb-btn"><img src="${p.src}" alt="${p.caption}" /></button><div class="album-caption">${p.caption}</div><div class="album-meta">ذكرى ${i + 1} من ${photos.length}</div>`;
+          card.querySelector(".album-thumb-btn").addEventListener("click", () => openLightbox(i));
+          albumGrid.appendChild(card);
+        });
+      }
+      renderAlbum();
+
+      document.getElementById("albumUploadInput").addEventListener("change", async (e) => {
+        const files = Array.from(e.target.files || []).filter(f => f.type.startsWith("image/"));
+        if (!files.length) return;
+        const urls = await Promise.all(files.map(f => new Promise(res => {
+          const r = new FileReader();
+          r.onload = () => res(String(r.result || ""));
+          r.readAsDataURL(f);
+        })));
+        photos = DEFAULT_PHOTOS.map((base, i) => ({ ...base, src: urls[i] || base.src }));
+        renderAlbum();
+        albumStatus.textContent = "تم تحميل الصور محلياً.";
+      });
+
+      document.getElementById("resetAlbumBtn").addEventListener("click", () => {
+        photos = DEFAULT_PHOTOS.map(p => ({ ...p }));
+        renderAlbum();
+        albumStatus.textContent = "تمت العودة للصور الثابتة.";
+      });
+
+      document.getElementById("prevPhotoBtn").addEventListener("click", () => openLightbox(activeIdx - 1));
+      document.getElementById("nextPhotoBtn").addEventListener("click", () => openLightbox(activeIdx + 1));
+      document.getElementById("closeLightboxBtn").addEventListener("click", () => lightboxModal.classList.remove("is-open"));
+      document.getElementById("themeToggle").addEventListener("click", () => document.body.classList.toggle("light"));
+
+      const normName = s => String(s || "").trim().replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").toLowerCase();
+      const normDate = s => String(s || "").trim().replace(/[\s.\\-]+/g, "/");
+      const expectedDates = new Set(CONFIG.expectedConfessionDates.map(normDate));
+
+      const targetMs = Date.UTC(2027, 0, 1, 5, 0, 0);
+      let timeReached = false;
+      let unlocked = false;
+
+      const openLetterBtn = document.getElementById("openLetterBtn");
+      const unlockBtn = document.getElementById("unlockBtn");
+      const lockStatus = document.getElementById("lockStatus");
+
+      function updateCountdown() {
+        const diff = targetMs - Date.now();
+        if (diff <= 0) {
+          timeReached = true;
+          ["cdDays", "cdHours", "cdMinutes", "cdSeconds"].forEach(id => document.getElementById(id).textContent = "00");
+          document.getElementById("canadaCountdownLabel").textContent = "حلّ رأس السنة 2027 بتوقيت كندا";
+          unlockBtn.disabled = false;
+          openLetterBtn.disabled = !unlocked;
+          return;
+        }
+        timeReached = false;
+        const sec = Math.floor(diff / 1000);
+        document.getElementById("cdDays").textContent = String(Math.floor(sec / 86400)).padStart(2, "0");
+        document.getElementById("cdHours").textContent = String(Math.floor((sec % 86400) / 3600)).padStart(2, "0");
+        document.getElementById("cdMinutes").textContent = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+        document.getElementById("cdSeconds").textContent = String(sec % 60).padStart(2, "0");
+        unlockBtn.disabled = true;
+        openLetterBtn.disabled = true;
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      document.getElementById("lockForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById("senderNameInput").value;
+        const dateVal = document.getElementById("confessionDateInput").value;
+        if (normName(nameVal) !== normName(CONFIG.expectedName) || !expectedDates.has(normDate(dateVal))) {
+          lockStatus.textContent = "تأكدي من الاسم والتاريخ وحاولي مرة ثانية.";
+          return;
+        }
+        if (!timeReached) {
+          lockStatus.textContent = "البيانات صحيحة، بس الرسالة مقفلة حتى أول يوم برأس السنة بتوقيت كندا.";
+          return;
+        }
+        unlocked = true;
+        openLetterBtn.disabled = false;
+        document.getElementById("f_senderName").value = nameVal.trim();
+        lockStatus.textContent = "تم فتح القفل، يمكنك فتح الرسالة الآن 🤍";
+      });
+
+      function setView(v) {
+        if (v !== "intro" && (!unlocked || !timeReached)) {
+          document.body.setAttribute("data-view", "intro");
+          lockStatus.textContent = "الرسالة مقفلة حتى فتح القفل وحلول الموعد.";
+          return;
+        }
+        document.body.setAttribute("data-view", v);
+        document.querySelectorAll("[data-go-view]").forEach(b => b.classList.toggle("is-active", b.dataset.goView === v));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      openLetterBtn.addEventListener("click", () => setView("letter1"));
+      document.querySelectorAll("[data-go-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.goView)));
+
+      document.getElementById("promiseForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const statusEl = document.getElementById("promiseStatus");
+        const pOk = ["p1", "p2", "p3"].every(id => document.getElementById(id).checked);
+        const choice = document.querySelector('input[name="newPage"]:checked')?.value || "";
+        const note = document.getElementById("promiseText").value.trim();
+        if (!pOk || !choice || !note) {
+          statusEl.textContent = "كمّلي الوعود والجواب واكتبي وعدك أولاً.";
+          return;
+        }
+        statusEl.textContent = "عم ينحفظ الوعد...";
+        try {
+          await fetch(CONFIG.formspreeEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ _subject: "وعد نور 💌", قرار_الصفحة_الجديدة: choice, وعد_نور: note })
+          });
+          statusEl.textContent = "تم حفظ وعدك عند عبدالله 🤍";
+        } catch (_) {
+          statusEl.textContent = "تأكدي من الاتصال وجرّبي مرة ثانية.";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
