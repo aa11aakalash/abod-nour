@@ -3,1264 +3,520 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رسالة رأس السنة — إلى نور</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>إلى نور — هدية رأس السنة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #140b10;
-      --bg-card: rgba(34, 17, 27, 0.88);
-      --bg-card-soft: rgba(255, 248, 251, 0.04);
-      --gold: #f3c677;
-      --gold-soft: rgba(243, 198, 119, 0.18);
-      --rose: #ff6b8b;
-      --rose-soft: rgba(255, 107, 139, 0.16);
-      --text-main: #fff6f9;
-      --text-muted: #d7bec8;
-      --border: rgba(243, 198, 119, 0.22);
-      --success: #4ade80;
+      --bg: #12080d;
+      --surface: rgba(30, 13, 21, 0.88);
+      --surface-2: rgba(54, 21, 37, 0.84);
+      --text: #fff4f8;
+      --muted: #e6bfd0;
+      --accent: #ff7eb6;
+      --accent-strong: #ff4794;
+      --accent-light: #ffc9e0;
+      --accent-soft: rgba(255, 126, 182, 0.15);
+      --border: rgba(255, 196, 220, 0.22);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    body.light {
+      --bg: #fff5f8;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-2: rgba(255, 232, 242, 0.9);
+      --text: #3b1526;
+      --muted: #8a4e69;
+      --accent: #df4382;
+      --accent-strong: #c62467;
+      --accent-light: #ff88b8;
+      --accent-soft: rgba(223, 67, 130, 0.11);
+      --border: rgba(223, 67, 130, 0.2);
+      --shadow: 0 18px 42px rgba(198, 36, 103, 0.12);
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      font-family: "Cairo", sans-serif;
       background:
-        radial-gradient(circle at 15% 10%, rgba(255, 107, 139, 0.16), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(243, 198, 119, 0.14), transparent 42%),
-        radial-gradient(circle at 50% 90%, rgba(168, 46, 92, 0.16), transparent 50%),
-        var(--bg-dark);
-      color: var(--text-main);
-      min-height: 100vh;
+        radial-gradient(circle at 14% 12%, rgba(255, 71, 148, 0.22), transparent 38%),
+        radial-gradient(circle at 86% 18%, rgba(255, 198, 221, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(255, 126, 182, 0.16), transparent 46%),
+        var(--bg);
+      color: var(--text);
       line-height: 1.9;
+      min-height: 100vh;
       overflow-x: hidden;
     }
 
-    .sparkles {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
+    .progress-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 4px; z-index: 100; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-strong), var(--accent), var(--accent-light)); }
 
-    .sparkle {
-      position: absolute;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--gold);
-      opacity: 0.35;
-      animation: floatUp linear infinite;
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
     }
+    .topbar-inner { max-width: 1180px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { font-family: "Amiri", serif; font-size: 1.32rem; font-weight: 700; color: var(--accent); }
+    .nav-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    @keyframes floatUp {
-      0% {
-        transform: translateY(105vh) scale(0.6);
-        opacity: 0;
-      }
-      20% {
-        opacity: 0.55;
-      }
-      80% {
-        opacity: 0.45;
-      }
-      100% {
-        transform: translateY(-10vh) scale(1.2);
-        opacity: 0;
-      }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 7px 14px; border-radius: 999px; font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
     }
+    .btn.is-active { background: linear-gradient(135deg, var(--accent-strong), var(--accent)); color: #fff; border-color: transparent; }
 
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 28px 18px 80px;
-    }
+    .view-screen { display: none; position: relative; z-index: 2; }
+    body[data-view="intro"] #introScreen { display: flex; }
+    body[data-view="letter1"] #letter1Screen { display: block; }
+    body[data-view="letter2"] #letter2Screen { display: block; }
+    body[data-view="promise"] #promiseScreen { display: block; }
 
-    /* Intro Screen */
-    .intro-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 38px 26px;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(12px);
-      margin-top: 24px;
-      animation: fadeIn 0.7s ease;
-    }
+    .intro-screen { min-height: calc(100vh - 76px); align-items: center; justify-content: center; padding: 28px 18px; }
+    .intro-card { max-width: 1020px; width: 100%; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 32px; padding: 42px 28px; box-shadow: var(--shadow); }
+    .badge { display: inline-block; padding: 6px 16px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--border); color: var(--accent-light); font-size: 0.88rem; font-weight: 700; margin-bottom: 14px; }
+    .intro-card h1 { margin: 0 0 12px; font-family: "Amiri", serif; font-size: clamp(2.1rem, 5vw, 3.2rem); color: var(--accent-light); }
+    .intro-message { margin: 0 auto 28px; max-width: 660px; font-size: 1.06rem; }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      border: 1px solid var(--border);
-      color: var(--gold);
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
+    .intro-boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .intro-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 22px; padding: 18px 16px; }
+    .intro-box-title { margin: 0 0 6px; font-family: "Amiri", serif; font-size: 1.4rem; color: var(--accent-light); }
+    .intro-box p { margin: 0; font-size: 0.92rem; color: var(--muted); }
 
-    h1 {
-      font-family: 'Amiri', serif;
-      font-size: clamp(2rem, 5vw, 3rem);
-      color: var(--text-main);
-      margin-bottom: 14px;
-      line-height: 1.35;
-    }
+    .lock-card { max-width: 640px; margin: 0 auto 28px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 24px; padding: 24px 20px; text-align: right; }
+    .lock-title { margin: 0 0 14px; text-align: center; font-family: "Amiri", serif; font-size: 1.55rem; color: var(--accent-light); }
+    .countdown-box { margin: 0 auto 16px; padding: 14px 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); text-align: center; }
+    .countdown-label { margin: 0 0 10px; font-size: 0.9rem; font-weight: 700; color: var(--accent-light); }
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .countdown-cell { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 8px 6px; }
+    .countdown-num { display: block; font-family: "Amiri", serif; font-size: 1.5rem; font-weight: 700; }
+    .countdown-unit { font-size: 0.76rem; color: var(--muted); }
 
-    h1 span {
-      color: var(--gold);
-    }
+    .lock-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .lock-field label { display: block; font-size: 0.92rem; font-weight: 700; margin-bottom: 6px; }
+    .lock-input { width: 100%; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; }
+    .lock-actions { margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .lock-status { min-height: 24px; font-size: 0.93rem; font-weight: 700; color: var(--accent-light); text-align: center; }
 
-    .intro-desc {
-      color: var(--text-muted);
-      font-size: 1.02rem;
-      max-width: 620px;
-      margin: 0 auto 24px;
-    }
+    .cta-btn { border: none; border-radius: 999px; padding: 14px 40px; background: linear-gradient(135deg, var(--accent-strong), var(--accent)); color: #fff; font-family: "Amiri", serif; font-size: 1.45rem; font-weight: 700; cursor: pointer; }
+    .cta-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .secondary-btn { border: 1px solid var(--border); border-radius: 999px; padding: 11px 24px; background: var(--surface-2); color: var(--text); font-family: "Cairo", sans-serif; font-size: 0.93rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 28px;
-      text-align: right;
-    }
+    .hero { max-width: 1020px; margin: 28px auto 24px; padding: 34px 24px; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 28px; box-shadow: var(--shadow); }
+    .hero h1 { margin: 0; font-family: "Amiri", serif; font-size: clamp(2.4rem, 5.5vw, 3.6rem); color: var(--accent-light); }
+    .gift-subtitle { margin: 8px 0 0; font-family: "Amiri", serif; font-size: clamp(1.65rem, 3.8vw, 2.35rem); color: var(--accent); }
+    .main-wrap { max-width: 1020px; margin: 0 auto 70px; padding: 0 20px; }
+    .nav-bar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
 
-    .feature-box {
-      background: var(--bg-card-soft);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 16px;
-      padding: 14px;
-      font-size: 0.9rem;
-    }
+    .letter-flow-heading { margin: 0 0 24px; text-align: center; font-family: "Amiri", serif; font-size: clamp(1.8rem, 3.8vw, 2.35rem); color: var(--accent-light); }
+    .flow-entry { padding: 22px 0; }
+    .flow-entry + .flow-entry { border-top: 1px solid var(--border); }
+    .entry-title { margin: 0 0 10px; text-align: center; font-size: 1.08rem; font-weight: 700; color: var(--accent-light); display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .date-tag { font-size: 0.78rem; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); }
+    .entry-text { margin: 0 auto; max-width: 860px; white-space: pre-line; text-align: right; }
 
-    .feature-box strong {
-      display: block;
-      color: var(--gold);
-      margin-bottom: 4px;
-      font-size: 0.95rem;
-    }
+    .preview-section { margin-top: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 28px; padding: 28px 22px; box-shadow: var(--shadow); }
+    .preview-heading { margin: 0 0 8px; text-align: center; font-family: "Amiri", serif; font-size: clamp(1.75rem, 3.8vw, 2.3rem); color: var(--accent-light); }
+    .preview-sub { margin: 0 0 20px; text-align: center; color: var(--muted); font-size: 0.94rem; }
 
-    .feature-box span {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
+    .first-cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .first-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 22px; padding: 18px; cursor: pointer; }
+    .first-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .first-card-title { margin: 0; font-family: "Amiri", serif; font-size: 1.4rem; color: var(--accent-light); }
+    .first-card-body { margin: 0; display: none; }
+    .first-card.is-open .first-card-body { display: block; }
 
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: linear-gradient(135deg, var(--rose), #d63c65);
-      color: #fff;
-      border: none;
-      border-radius: 16px;
-      padding: 15px 34px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.08rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 12px 30px rgba(255, 107, 139, 0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    }
+    .album-toolbar { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+    .album-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .polaroid-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 22px; padding: 12px 12px 16px; }
+    .album-thumb-btn { border: none; padding: 0; background: transparent; cursor: pointer; width: 100%; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; display: block; }
+    .album-thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .album-caption { padding: 12px 6px 4px; font-family: "Amiri", serif; font-size: 1.2rem; font-weight: 700; text-align: center; }
+    .album-meta { font-size: 0.78rem; color: var(--muted); text-align: center; }
+    .album-status { margin-top: 12px; text-align: center; font-size: 0.88rem; color: var(--accent-light); }
 
-    .btn-primary:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 36px rgba(255, 107, 139, 0.48);
-      filter: brightness(1.05);
-    }
+    .lightbox-modal { position: fixed; inset: 0; z-index: 200; background: rgba(12, 4, 10, 0.88); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .lightbox-modal.is-open { display: flex; }
+    .lightbox-box { max-width: 720px; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 26px; padding: 18px; text-align: center; }
+    .lightbox-box img { width: 100%; max-height: 68vh; object-fit: contain; border-radius: 18px; }
+    .lightbox-actions { margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 
-    .btn-primary:disabled {
-      opacity: 0.42;
-      cursor: not-allowed;
-      box-shadow: none;
-      background: #5a4650;
-    }
+    .next-step-wrap { margin-top: 30px; text-align: center; padding: 26px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 26px; }
+    .promise-section { background: var(--surface); border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 28px; padding: 30px 24px; }
+    .promise-top-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 22px; padding: 22px 20px; text-align: center; margin-bottom: 20px; }
+    .promise-top-box h2 { margin: 0 0 8px; font-family: "Amiri", serif; font-size: clamp(1.85rem, 4vw, 2.5rem); color: var(--accent-light); }
+    .vow-list { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; }
+    .vow-label { background: var(--accent-soft); border: 1px solid var(--border); border-radius: 18px; padding: 15px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; font-weight: 700; cursor: pointer; }
+    .vow-checkbox { width: 24px; height: 24px; accent-color: var(--accent-strong); }
+    .promise-question { background: var(--surface-2); border: 1px solid var(--border); border-radius: 22px; padding: 22px 20px; text-align: center; }
+    .choices-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .choice-pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-weight: 700; cursor: pointer; }
+    .promise-textarea { width: 100%; max-width: 780px; min-height: 115px; border-radius: 18px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 14px 16px; font-family: inherit; }
+    .submit-row { margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .save-status { font-size: 0.95rem; font-weight: 700; color: var(--accent-light); min-height: 24px; }
+    footer { text-align: center; color: var(--muted); padding: 18px 16px 54px; }
 
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: rgba(243, 198, 119, 0.14);
-      color: var(--gold);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 18px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.94rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .btn-secondary:hover {
-      background: rgba(243, 198, 119, 0.24);
-      transform: translateY(-1px);
-    }
-
-    /* Letter Section */
-    #letter-section {
-      display: none;
-      animation: fadeIn 0.8s ease;
-    }
-
-    .letter-header {
-      text-align: center;
-      margin-bottom: 28px;
-      padding: 24px 18px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-    }
-
-    .letter-header .dates-banner {
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-    }
-
-    .letter-header p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .progress-wrap {
-      position: sticky;
-      top: 10px;
-      z-index: 20;
-      background: rgba(20, 11, 16, 0.82);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 14px;
-      margin-bottom: 24px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    .progress-bar-bg {
-      flex: 1;
-      height: 7px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gold), var(--rose));
-      transition: width 0.25s ease;
-    }
-
-    .timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .entry-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-right: 4px solid var(--gold);
-      border-radius: 20px;
-      padding: 20px 22px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .entry-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(243, 198, 119, 0.45);
-    }
-
-    .entry-card.highlight-newyear {
-      border-right-color: var(--rose);
-      background: linear-gradient(145deg, rgba(58, 20, 36, 0.92), rgba(28, 14, 23, 0.92));
-      border-color: rgba(255, 107, 139, 0.45);
-    }
-
-    .entry-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
-    }
-
-    .entry-topic {
-      font-weight: 700;
-      font-size: 0.98rem;
-      color: var(--gold);
-    }
-
-    .entry-date {
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--rose-soft);
-      color: #ffa6ba;
-      border: 1px solid rgba(255, 107, 139, 0.28);
-    }
-
-    .entry-text {
-      font-family: 'Amiri', serif;
-      font-size: 1.26rem;
-      line-height: 1.95;
-      color: var(--text-main);
-      white-space: pre-line;
-    }
-
-    /* Final Question & Conditions */
-    .ending-card {
-      margin-top: 38px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 32px 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    }
-
-    .ending-tag {
-      display: inline-block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--gold);
-      background: var(--gold-soft);
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .question-title {
-      font-family: 'Amiri', serif;
-      font-size: clamp(1.55rem, 4vw, 2.15rem);
-      color: #fff;
-      margin-bottom: 18px;
-      line-height: 1.45;
-    }
-
-    .conditions-box {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .condition-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 16px;
-      padding: 14px 16px;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
-      user-select: none;
-    }
-
-    .condition-item:hover {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(243, 198, 119, 0.35);
-    }
-
-    .condition-item.featured-condition {
-      background: linear-gradient(145deg, rgba(255, 107, 139, 0.16), rgba(243, 198, 119, 0.12));
-      border: 1.5px solid rgba(255, 107, 139, 0.65);
-      box-shadow: 0 10px 26px rgba(255, 107, 139, 0.16);
-    }
-
-    .condition-item input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      margin-top: 3px;
-      accent-color: var(--rose);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .condition-label {
-      font-size: 0.96rem;
-      color: var(--text-main);
-    }
-
-    .featured-pill {
-      display: inline-block;
-      margin-right: 8px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      background: var(--rose);
-      color: #fff;
-      vertical-align: middle;
-    }
-
-    /* Promise Box */
-    .promise-section {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(243, 198, 119, 0.28);
-      border-radius: 20px;
-      padding: 20px 18px;
-      margin-bottom: 24px;
-    }
-
-    .promise-title {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--gold);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .promise-sub {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
-
-    .promise-textarea {
-      width: 100%;
-      min-height: 115px;
-      resize: vertical;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(16, 8, 13, 0.75);
-      color: var(--text-main);
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.98rem;
-      line-height: 1.75;
-      padding: 14px;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .promise-textarea:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(243, 198, 119, 0.14);
-    }
-
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .hint-text {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .email-status {
-      font-size: 0.88rem;
-      color: var(--gold);
-      margin-top: 8px;
-    }
-
-    .confirmation-box {
-      display: none;
-      margin-top: 24px;
-      padding: 22px;
-      border-radius: 20px;
-      background: rgba(74, 222, 128, 0.1);
-      border: 1px solid rgba(74, 222, 128, 0.35);
-      animation: fadeIn 0.5s ease;
-    }
-
-    .confirmation-box h3 {
-      color: var(--success);
-      font-size: 1.2rem;
-      margin-bottom: 8px;
-    }
-
-    .confirmation-box p {
-      color: var(--text-main);
-      font-size: 0.98rem;
-      margin-bottom: 12px;
-    }
-
-    .saved-promise-preview {
-      background: rgba(0, 0, 0, 0.28);
-      border-right: 3px solid var(--gold);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-family: 'Amiri', serif;
-      font-size: 1.15rem;
-      color: #fff;
-      white-space: pre-line;
-      margin-bottom: 14px;
-    }
-
-    .send-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 520px) {
-      .intro-card, .ending-card, .entry-card, .promise-section {
-        padding: 20px 16px;
-      }
-      .entry-text {
-        font-size: 1.15rem;
-      }
+    @media (max-width: 900px) {
+      .intro-boxes, .lock-grid, .first-cards-grid, .album-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body>
-  <div class="sparkles" id="sparkles"></div>
+<body data-view="intro">
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
 
-  <div class="container">
-    <section class="intro-card" id="intro-section">
-      <div class="badge">✨ هدية رأس السنة • 2027</div>
-      <h1>رسالة من القلب إلى <span>نور</span></h1>
-      <p class="intro-desc">
-        هذي رسالة كُتبت على مدار شهور من علاقتنا — من أول لحظة شفتك فيها، ومن يوم ما رجعنا وحكينا، بكل اللي مرّ بيننا من ضحك وزعل ومواقف وذكريات، وصولاً لبداية سنة جديدة سوا.
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">إلى نور • 2027</div>
+      <nav class="nav-pills">
+        <button class="btn is-active" type="button" data-go-view="intro">المقدمة</button>
+        <button class="btn" type="button" data-go-view="letter1">الرسالة الأولى</button>
+        <button class="btn" type="button" data-go-view="letter2">الرسالة الثانية</button>
+        <button class="btn" type="button" data-go-view="promise">صفحة الوعود</button>
+      </nav>
+      <button class="btn" id="themeToggle" type="button">تبديل الإضاءة</button>
+    </div>
+  </header>
+
+  <section class="view-screen intro-screen" id="introScreen">
+    <div class="intro-card">
+      <div class="badge">هدية رأس السنة • 2027</div>
+      <h1>رسالة من القلب إلى نور</h1>
+      <p class="intro-message">
+        يا نور... قبل ما تفتحي الرسالة، حبيت أتركلك هالمقدمة الصغيرة من القلب. هالصفحة جمعت فيها أشهر من الكلام والذكريات والعتب والحب، كتبتها لأني كنت واثق إنو رح نكمل ونفوت السنة الجديدة سوا.
       </p>
 
-      <div class="features-grid">
-        <div class="feature-box">
-          <strong>🗓️ ترتيب زمني</strong>
-          <span>الفقرات مرتبة حسب التواريخ والمراحل الزمنية المذكورة في الرسالة.</span>
-        </div>
-        <div class="feature-box">
-          <strong>🏷️ عنوان لكل فقرة</strong>
-          <span>كل فقرة مسبوقة بعنوان يوضح فكرتها ومضمونها قبل القراءة.</span>
-        </div>
-        <div class="feature-box">
-          <strong>💌 سؤال وشروط ووعد</strong>
-          <span>في النهاية الشروط ووعدك اللي ما رح ترجعي فيه أبداً.</span>
-        </div>
+      <div class="intro-boxes">
+        <div class="intro-box"><h2 class="intro-box-title">ترتيب زمني</h2><p>الفقرات مرتبة حسب التواريخ والمراحل.</p></div>
+        <div class="intro-box"><h2 class="intro-box-title">عناوين الفقرات</h2><p>كل فقرة مسبوقة بعنوان واضح.</p></div>
+        <div class="intro-box"><h2 class="intro-box-title">سؤال وشروط ووعود</h2><p>صفحة مستقلة للوعود في النهاية.</p></div>
       </div>
 
-      <button class="btn-primary" id="open-letter-btn" type="button">
-        <span>افتح الرسالة الآن</span>
-        <span>❤️</span>
-      </button>
-    </section>
-
-    <main id="letter-section">
-      <div class="letter-header">
-        <div class="dates-banner">21/9/2026 —— 1/1/2027</div>
-        <p>كل فقرة هون بتحكي جزء من قصتنا — خذي وقتك واقرأيها على رواق.</p>
-      </div>
-
-      <div class="progress-wrap">
-        <span id="progress-label">تقدم القراءة: 0%</span>
-        <div class="progress-bar-bg">
-          <div class="progress-bar-fill" id="progress-fill"></div>
-        </div>
-      </div>
-
-      <div class="timeline" id="timeline"></div>
-
-      <section class="ending-card" id="ending-section">
-        <div class="ending-tag">السؤال الأخير، الشروط ووعدك</div>
-        <h2 class="question-title" id="final-question">
-          هل توافقين على الشروط التالية، وتكتبين وعدك اللي ما رح ترجعي فيه أبداً لنبدأ سنة جديدة مع بعض؟
-        </h2>
-
-        <div class="conditions-box" id="conditions-list">
-          <label class="condition-item">
-            <input type="checkbox" class="cond-check" />
-            <span class="condition-label"><strong>1.</strong> حبيتي فكرة الرسالة.</span>
-          </label>
-
-          <label class="condition-item">
-            <input type="checkbox" class="cond-check" />
-            <span class="condition-label"><strong>2.</strong> حابة من كل خاطرك نكمل مع بعضنا.</span>
-          </label>
-
-          <label class="condition-item featured-condition">
-            <input type="checkbox" class="cond-check" />
-            <span class="condition-label">
-              <strong>3.</strong> اذا جد حابة وبخاطرك نكملها ونمشي ايامنا مع بعض وننسى يلي راح ومو حلو ونخلي الحلو بايامنا وما نترك بعضنا لو شو ما صار سواء مشكلة او ايا شي ثاني وضل مع بعضنا فيكي توافقي.
-              <span class="featured-pill">شرط أساسي</span>
-            </span>
-          </label>
-        </div>
-
-        <div class="promise-section">
-          <div class="promise-title">
-            <span>🤞</span>
-            <span>الوعد اللي ما رح أرجع فيه أبداً</span>
-          </div>
-          <p class="promise-sub">
-            اكتبي هون وعدك الصادق اللي ما رح ترجعي فيه أبداً من قلبك:
-          </p>
-          <textarea
-            id="promise-input"
-            class="promise-textarea"
-            placeholder="اكتبي وعدك هون..."
-          ></textarea>
-        </div>
-
-        <div class="actions-row">
-          <button class="btn-primary" id="agree-btn" type="button" disabled>
-            موافق وإرسال الوعد ✅
-          </button>
-          <span class="hint-text" id="agree-hint">
-            حددي جميع الشروط (1، 2، 3) واكتبي وعدك لتفعيل زر الموافقة.
-          </span>
-        </div>
-
-        <div class="confirmation-box" id="confirmation-box">
-          <h3>تم تسجيل موافقتك ووعدك بنجاح! ❤️✨</h3>
-          <p id="email-status" class="email-status"></p>
-          <p>
-            كل عام وأنتِ بخير يا نور، وهي وعدك محفوظ هون لتبعتيلي إياه وتشاركوني فيه:
-          </p>
-          <div class="saved-promise-preview" id="saved-promise-preview"></div>
-          <div class="send-actions">
-            <button class="btn-secondary" id="copy-promise-btn" type="button">
-              📋 نسخ الوعد والموافقة
-            </button>
-            <a class="btn-secondary" id="whatsapp-share-btn" href="#" target="_blank" rel="noopener noreferrer">
-              💬 إرسال عبر واتساب
-            </a>
+      <form class="lock-card" id="lockForm" novalidate>
+        <h2 class="lock-title">قفل فتح الرسالة</h2>
+        <div class="countdown-box" id="canadaCountdownBox">
+          <p class="countdown-label" id="canadaCountdownLabel">العدّاد التنازلي لأول يوم برأس السنة (بتوقيت كندا)</p>
+          <div class="countdown-grid">
+            <div class="countdown-cell"><span class="countdown-num" id="cdDays">00</span><span class="countdown-unit">أيام</span></div>
+            <div class="countdown-cell"><span class="countdown-num" id="cdHours">00</span><span class="countdown-unit">ساعات</span></div>
+            <div class="countdown-cell"><span class="countdown-num" id="cdMinutes">00</span><span class="countdown-unit">دقائق</span></div>
+            <div class="countdown-cell"><span class="countdown-num" id="cdSeconds">00</span><span class="countdown-unit">ثوانٍ</span></div>
           </div>
         </div>
+        <div class="lock-grid">
+          <div class="lock-field">
+            <label for="senderNameInput">اسمك</label>
+            <input type="text" id="senderNameInput" class="lock-input" placeholder="نور الدروبي" required />
+          </div>
+          <div class="lock-field">
+            <label for="confessionDateInput">متى اعترفتلك؟</label>
+            <input type="text" id="confessionDateInput" class="lock-input" placeholder="2026/6/6" required />
+          </div>
+        </div>
+        <div class="lock-actions">
+          <button type="submit" class="secondary-btn" id="unlockBtn">تحقق وافتح القفل</button>
+          <p class="lock-status" id="lockStatus" role="status"></p>
+        </div>
+      </form>
+
+      <button type="button" class="cta-btn" id="openLetterBtn" disabled>افتح الرسالة الآن</button>
+    </div>
+  </section>
+
+  <div class="view-screen" id="letter1Screen">
+    <section class="hero"><h1>إلى نور</h1><div class="gift-subtitle">هدية رأس السنة</div></section>
+    <main class="main-wrap">
+      <div class="nav-bar-row">
+        <button type="button" class="secondary-btn" data-go-view="intro">العودة للمقدمة</button>
+        <button type="button" class="secondary-btn" data-go-view="letter2">انتقل إلى الرسالة الثانية</button>
+      </div>
+      <section class="letter-flow">
+        <h2 class="letter-flow-heading">الرسالة الأولى</h2>
+        <div id="letter1Container"></div>
       </section>
+      <div class="next-step-wrap"><button type="button" class="cta-btn" data-go-view="letter2">انتقل إلى الرسالة الثانية</button></div>
     </main>
+    <footer>كل عام وأنتِ بخير يا نور — 2027 💗</footer>
+  </div>
+
+  <div class="view-screen" id="letter2Screen">
+    <section class="hero"><h1>الرسالة الثانية</h1><div class="gift-subtitle">من القلب إلى نور • 2027</div></section>
+    <main class="main-wrap">
+      <div class="nav-bar-row">
+        <button type="button" class="secondary-btn" data-go-view="letter1">العودة إلى الرسالة الأولى</button>
+        <button type="button" class="secondary-btn" data-go-view="promise">الانتقال إلى صفحة الوعود</button>
+      </div>
+      <section class="letter-flow">
+        <h2 class="letter-flow-heading">مقاطع الرسالة الثانية</h2>
+        <div id="letter2Container"></div>
+      </section>
+
+      <section class="preview-section">
+        <h2 class="preview-heading">بطاقات «أول مرة»</h2>
+        <p class="preview-sub">اضغطي على كل بطاقة لتفتحي الكلام اللي جواتها.</p>
+        <div class="first-cards-grid" id="firstCardsGrid"></div>
+      </section>
+
+      <section class="preview-section">
+        <h2 class="preview-heading">ألبوم صور التذكار</h2>
+        <p class="preview-sub">ضع الصور الخمسة باسم photo1.jpeg إلى photo5.jpeg بجانب index.html.</p>
+        <div class="album-toolbar">
+          <label class="secondary-btn" for="albumUploadInput">إضافة صور نور من الجهاز</label>
+          <input type="file" id="albumUploadInput" accept="image/*" multiple hidden />
+          <button type="button" class="btn" id="resetAlbumBtn">العودة للصور الثابتة</button>
+        </div>
+        <div class="album-grid" id="albumGrid"></div>
+        <p class="album-status" id="albumStatus"></p>
+      </section>
+
+      <div class="next-step-wrap"><button type="button" class="cta-btn" data-go-view="promise">الانتقال إلى صفحة الوعود</button></div>
+    </main>
+    <footer>كل عام وأنتِ بخير يا نور — 2027 💗</footer>
+  </div>
+
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="lightbox-box">
+      <img id="lightboxImg" src="" alt="صورة تذكارية" />
+      <p class="album-caption" id="lightboxCaption"></p>
+      <div class="lightbox-actions">
+        <button type="button" class="secondary-btn" id="prevPhotoBtn">السابقة</button>
+        <button type="button" class="secondary-btn" id="nextPhotoBtn">التالية</button>
+        <button type="button" class="btn" id="closeLightboxBtn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="view-screen" id="promiseScreen">
+    <section class="hero"><h1>صفحة الوعود</h1><div class="gift-subtitle">بداية جديدة • 2027</div></section>
+    <main class="main-wrap">
+      <div class="nav-bar-row">
+        <button type="button" class="secondary-btn" data-go-view="letter2">العودة إلى الرسالة الثانية</button>
+        <button type="button" class="secondary-btn" data-go-view="intro">العودة للمقدمة</button>
+      </div>
+      <form id="promiseForm" class="promise-section" action="https://formspree.io/f/mqpblpve" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="وعد نور 💌" />
+        <input type="hidden" name="sender_name" id="f_senderName" />
+        <div class="promise-top-box"><h2>صفحة الوعد يا نور</h2><p>هذا الوعد اللي بدي جد توفيه وما ترجعي عنه لو شو ما صار.</p></div>
+        <ul class="vow-list">
+          <li><label class="vow-label" for="p1"><span>1. وعد رح نمشي ع كلامنا نحنا الاثنين</span><input class="vow-checkbox" type="checkbox" id="p1" /></label></li>
+          <li><label class="vow-label" for="p2"><span>2. وعد قبل اي غلط نحنا منعرفو ما نوقع فيه</span><input class="vow-checkbox" type="checkbox" id="p2" /></label></li>
+          <li><label class="vow-label" for="p3"><span>3. وعد نضل متمسكين ببعضنا وكل واحد يحافظ ع ثاني</span><input class="vow-checkbox" type="checkbox" id="p3" /></label></li>
+        </ul>
+        <div class="promise-question">
+          <h3>سؤال</h3>
+          <p>انتي راضية نسكر كل شي قديم ونفتح صفحة جديدة مع بعضنا؟</p>
+          <div class="choices-row">
+            <label class="choice-pill"><input type="radio" name="newPage" value="نعم، راضية" required /><span>نعم، راضية</span></label>
+            <label class="choice-pill"><input type="radio" name="newPage" value="بدي وقت أفكر" /><span>بدي وقت أفكر</span></label>
+          </div>
+          <textarea id="promiseText" name="وعد_نور" class="promise-textarea" placeholder="اكتبي وعدك هون يقلبي" required></textarea>
+          <div class="submit-row">
+            <button type="submit" class="cta-btn" id="submitPromiseBtn">حفظ الوعد عند عبدالله</button>
+            <p class="save-status" id="promiseStatus"></p>
+          </div>
+        </div>
+      </form>
+    </main>
+    <footer>كل عام وأنتِ بخير يا نور — 2027 💗</footer>
   </div>
 
   <script>
-    const FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpblpve";
+    (function () {
+      const CONFIG = {
+        formspreeEndpoint: "https://formspree.io/f/mqpblpve",
+        expectedName: "نور الدروبي",
+        canadaTimeZone: "America/Toronto",
+        expectedConfessionDates: ["2026/6/6", "6/6/2026", "2026-6-6", "6-6-2026", "06/06/2026", "2026/06/06"]
+      };
 
-    const letterEntries = [
-      {
-        topic: "بداية الحب من أول نظرة وكيف غيرتِ تفكيري",
-        date: "البداية — أول ما شفتك",
-        text: `حبيتك ينور اول ما شفتك حسيت انو جد انا رح حبك ورح احافظ عليكي لانو بحياتي ينور مافكرت اني حب كنت قول شي ما منو فايدة وكنت شوف في عالم تكمل وعالم لا وفي عالم تحكي والحكي ما يكمل بس لما شفتك رتحتلك نزرع فيني محبة اني حبك يعني بحياتي من قبل صارت معي اني اطلع ع واحدة وقول حبيتها مافي انتي كنتي غيرهم نور غيرتيلي تفكير حسيتك واعية وقد المسوؤلية ووين ما بتنحطي قد المكان يلي انتي فيه ولدرجة حبي الك يعني مافي حدا قبل اخذ مني هيك اسلوب واخذ مني هيك كلام وحب وانا لما عم اعمل كل هاد ينور هاد لانو انا جدد حاببك ومبدي حب حد غيرك ولما قلت بدي ياكي ضليت وراكي بس كنت عم استنى منك اي تلميح لحتى اجي يعني نور انتي جد البنت يلي بدي ياها نفس المواصفات وانتي كملتي كل شي يعيوني ولما بغار عليكي يعني كل القصة انا ما كنت حابب قولها كيف كنت شايفها بس كيف هيك انا حبيتك من اول ما شفتك ف ممكن يجي حد ويعمل ويسوي ويحاول ف انا عم حاول سكر هطريق وانتي مو مقصرة عم تساعديني وعم تبينيلي انو انتي جد الي`
-      },
-      {
-        topic: "دخولك حياتي ومرور 300 يوم على أيامنا",
-        date: "الذاكرة — 300 يوم (عشر أشهر تقريباً)",
-        text: `ونرجع بذاكرة شوي لورا اول ما دخلتي فيها على حياتي وغيرتي فيها كل شي كان عادي ما كنت متخيل انو ممكن رح نقدر نكمل ونوصل يلي نحنا وصلنالو وكل الحب يلي وصلنالو  مر علينا 300 يوم بظبط عشر شهور تقريبا من الايام يلي كنا فيها من ضحك وحكي وزعل بس ونرجع نلاقي طريقنا لبعض من جديد وكانو منعرف طريقنا عند بعض`
-      },
-      {
-        topic: "الاعتذار وبداية كتابة الرسالة بعد رجوعنا",
-        date: "21/9/2026",
-        text: `بلشت اكتب هل حكي من بعد ما رجعنا مع بعض ورجعنا حكينا وكان بدي والله اكتبها من زمان من وقت ما عترفتلك بس يلي صار بينا  سيء ومبعرف شو هو  بس بعتذر عليه وبعتذر ع اي شي شفتيه مني بهديك الفترة ممكن كنت اغلط وما اعرف صلح بس صدقيني كنت بحبك ولحد هلا بحبك`
-      },
-      {
-        topic: "ثقتي فيكِ وإصراري على الحفاظ عليكِ من هذا اليوم",
-        date: "21/9/2026",
-        text: `بعد ما رجعنا حبيت ابلش اكتب من هل يوم 21/9 لانو كنت عارف اني رح نقدر نرجع ايامنا  وحافظ عليكي عم اكتبها ومبعرف لو رح يكون في شي لقدام بس مثل ما قلتلك واثق فيكي انك رح تكملي للاخر`
-      },
-      {
-        topic: "كيف كتبت الرسالة ولماذا أستعيد الحلو والمر",
-        date: "25/9/2026",
-        text: `بين كل رسالة ورسالة كانت ايام واحيانا اسابيع واحياناً ساعات كنت احكي كل شي اشوفو وبحس انو ينكتب بشان تشوفي كيف بلشنا وكيف مكملين يعني هنن مو مترتبين كثير بس اتوقع وصلت الفكرة لانو مدة شوي طويلة خمس شهور وانا بكتب فيها وهاد الكلام عم احكيه اليوم 25/9 يعني مبعرف شوفي لقدام بس رح احكي اي شي بيفيدنا وذكرك بشي الحلو وسيء مو عشان شي بس عشان نعرف وين كنا وين صرنا وكيف رح نفوت ع سنة الجديدة مع بعض`
-      },
-      {
-        topic: "دعوة للبدء بالقراءة وحبي الكبير لكِ",
-        date: "25/9/2026 — متابعة",
-        text: `فيكي تبلشي قراءة وصراحة طويلة كثيررر بس حبيت سويها \n\nI Love u 💋`
-      },
-      {
-        topic: "شكر على صبرك واهتمامك وضحكتك",
-        date: "ضمن سلسلة الرسائل",
-        text: `بدي اوصف كل شي جواتي بس قد ما حكيت قليل بحقكك نور ومارح اعرف اوصفو  بدي اشكرك ع الايام يلي عشناها بشكر صبرك و تفهمك و على كل لحظة كنتي فيها مكاني وراحتي لما كون مضغوط وعلى ضحكتك يلي بتغير كل شي بيومي بنبسط وانا بشوفك فرحانة ومبسوطة وعلى اهتمامك الي يلي بيحسسني انو جد واقفة معي ومهتمة باصغر التفاصيل قلتلك قد ما حكيت مارح اقدر اوصف\n\nI Love u 💋`
-      },
-      {
-        topic: "رغبتي في معرفة سبب البُعد حتى لا يتكرر الخطأ",
-        date: "ضمن سلسلة الرسائل",
-        text: `حاولت اعرف شو غلطتي  وليش صار هيك وتركنا لانو جد ما كان في شي كنت نايم طبيعي ويوم طبيعي بس مارضيتي تقولي ومتمسكة بقرارك انا بدي اعرف بشان ما عيد الغلط ولا اوقع فيه ولا اخليكي تتوقعي يجي مني هل غلط بيوم بس كنتي ساكتة ومو راضية \n\nI Love u 💋`
-      },
-      {
-        topic: "كيف سهّلتِ عليّ التردد وجعلتِ كل شيء أسهل",
-        date: "ضمن سلسلة الرسائل",
-        text: `تخانقنا بفترات يلي راحت بس مبعرف شو يلي جاي بس يلي بيجي كلو خير ان شاء الله \nقلتلك قبل انتي كويسة كثير ينور ومافي احسن منك وماشفت احسن منك يوم انا حبيتك وحطيتك بمكانة محد وصلها معناتو انتي عملتي انجاز كبير كنت متردد من كل شي بخصوص الموضوع بس انتي غيرتيلي ياه وعطيتيني فكرة غير عن الموضوع يعني سهلتي كل شي علي \n\nI Love u 💋`
-      },
-      {
-        topic: "أن خناقاتنا درس لراحة الطرفين وتحقيق أهدافنا",
-        date: "ضمن سلسلة الرسائل",
-        text: `بكل مرة منتخانق فيها بقول عادي هي الخناقات لازم تصير بينا لانو خناقات منتعلم منها ولابركز ع اي شي ثاني غير كيف نكون مع بعض ومرتاحين نحنا الاثنين مع بعض وكل واحد يقدر يوصل يلي بدو ياه \n\nI Love u 💋`
-      },
-      {
-        topic: "وقوفك بجانبي في بداية رحلتي الجامعية",
-        date: "الجامعة — البداية",
-        text: `بلشتي معي رحلتي وانا بدخل ع الجامعة هاد شي مارح انساه شي كثير حلو انك جمبي بوقت الفحص والتدريب \n\nI Love u 💋`
-      },
-      {
-        topic: "مرافقتك لي خطوة بخطوة في امتحان العمارة",
-        date: "الجامعة — امتحان العمارة",
-        text: `اليوم امتحاني تبع العمارة كنتي معي خطوة بخطوة لحد ما طلعت من الامتحان وما كنا عارفين شو الله كاتبلي \n\nI Love u 💋`
-      },
-      {
-        topic: "سفرة دبي وكيف بقيتِ حاضرة في كل زاوية بالبيت",
-        date: "سفرة دبي",
-        text: `سفرتك معي ع دبي رجعت لنقطة الصفر تركنا بل امارات وسافرت ورجعت وانتي معي كنت بكل زاوية من بيتنا اتذكرك فيها \n\nI Love u 💋`
-      },
-      {
-        topic: "خلاف الطلعات والفوتات وأهمية راحتكِ",
-        date: "مواقف وخلافات",
-        text: `تخانقنة ع طلعات وفوتات معلي يقلبي اهم شي ما تفكري غلط ولا تكوني مو مرتاحة يا عيوني انتي \n\nI Love u 💋`
-      },
-      {
-        topic: "فرحتي بنجاح الفحص وكونكِ أول من عرف",
-        date: "نتيجة الفحص",
-        text: `بتذكر لما طلعت نتجية الفحص اني نجحت فيه بهي الفترة كنت حاطط بالي اني ما انجح وطول وقتي معك عشان انسى بس لما طلعت نتجية اول واحد عرف انتييي \n\nI Love u 💋`
-      },
-      {
-        topic: "قبولي في جامعة دمشق وتعبنا الذي أثمر",
-        date: "جامعة دمشق",
-        text: `اليوم طلعتلي جامعة دمشق يلي كان بدي ياها وما بوصف فرحتي لحد ولا بعطيها لحد ع طول دخلت عندك وورجيتك قد ما شي صعب كلو بيصير سهل عانيت شهرين وماضيعت تعب وبعدها وين وصلت يلي يدي ياه نفس شي قصتنا نتعب شوي والله بيسهل كل شي ومنوصل \n\nI Love u 💋`
-      },
-      {
-        topic: "سوء الفهم في إحدى المشاكل وتوضيح حقيقتي",
-        date: "مشكلة وسوء فهم",
-        text: `صارت مشكلة وفكرتيني بسوي شي خرا وما كنت متوقعك هيك انو تفكري اني عم سوي هيك شي هي مشكلة والحسابات هون جد حسيت حالي اني مبينلك بطريقة خرا وهو جد مو شي مني ولا بعمل هيك \n\nI Love u 💋`
-      },
-      {
-        topic: "الذكريات الجميلة تطغى ومحاولتي التعبير لكِ",
-        date: "ذكرياتنا الجميلة",
-        text: `صارت بينا اشياء حلوة كمان مو بس خناقات وزعل الاشياء الحلوة دائما بتضل محفورة ببالي وما بتذكر غيرها لانو بل اخير هي كلها رح تضل ذكرة بينا لحد ما شوفك واقدر اعبرلك عن حبي الك وورجيكي انو يلي بتفكري فيه عني بطريقة يعني ما بتعجبني انا كلو غلط انا مو نفس ما انتي متوقعة نور انا غير جد لما بحب مبعرف بين وغير انتي جمبي وقدامي بس صار فيني عبر عن حبي الك وانا بحاول \n\nI Love u 💋`
-      },
-      {
-        topic: "توقف قصير عن الكتابة وتشجيعي لكِ",
-        date: "بعد أسبوع وأكثر من الكتابة",
-        text: `والله صرلي اسبوع وشوي ما فتحت لانو مبعرف شو اكتب عم تمشي صح ينور يلي بحب قلك ياه كملي يا عيوني بحبك \n\nI Love u 💋`
-      },
-      {
-        topic: "مصارحتنا في مشكلة التقصير ومحاولة فهم بعض",
-        date: "مصارحة وتفاهم",
-        text: `وصلنا لمشكلة مقصرين ببعض ومحد عارف يتصرف مع ثاني وكل واحد حكا يلي جواتو وكنت جد مبسوط لما تسمعيني وتحاولي تبلشي تفهميني لانو مكنت شايف غيرك ولا كان بدي غيرك وبما انو انتي اول وحدة حبيتها وبدي ياكي تكوني الاخيرة مبدي غيرك حاولت اتصرف واعمل واحاول بكل شي ممكن ما يزبط كل شي بس بكل مرة اعرف شغلة بكل مرة احاول وانا شايفك انتي بتحاولي وما عم تقصري \n\nI Love u 💋`
-      },
-      {
-        topic: "مكالماتنا وصورنا وما كان ينقصني وقت ضيقك",
-        date: "مكالماتنا وصورنا",
-        text: `ما بنسى كولاتنا ولا بنسى صورنا ولا بنسى منقلتنا ولا اي شي كل شي بتذكرو سوا الك ولا الي كنا دائماً مع بعض وطول وقتنا مع بعض نضحك مع بعض بس برضو كان في شي ناقصص منك مو مخليني كون مرتاح لما بتكوني مضايقة ما تجيني هاد يلي كان ناقص فيكي \n\nI Love u 💋`
-      },
-      {
-        topic: "تفاصيل أحبها فيكِ وكيف تغير أسلوبي معكِ",
-        date: "أشياء أحبها فيكِ",
-        text: `اشياء بحبها فيكيي ينور كل شي بحبو ضحكت عيونك جمالك طيبة قلبك تصرفاتك عفويتك كلو ينور وبعتبرك مثل بنتي الصغيرة يلي عم تتحرك قداميي بخاف عليكي من اي شي يصرلك  غيرتي فيني كثير اشياء مكنت متوقع بيوم انو خلي الك اسلوب وللعالم اسلوب بس صرت معك شي ومع العالم شي معك اي شي بحكيه وانا مرتاح وبيطلع مني اشياء وانا جد بقول مستحيل تطلع عند غيرك \n\nI Love u 💋`
-      },
-      {
-        topic: "حديثي عنكِ لوالديّ ولخالاتي ومحبتهم لكِ",
-        date: "العائلة ومكانتكِ عندهم",
-        text: `حكيت عنك كثيرر لامي وابوي يعني لاكثر شخصين مكنت متوقع اني قلهم بس قلتلهم وما عطيت كثير تفاصيل لانو رح جيبك بنفسك تحكي معهم  لاني خترتك ومبدي غيرك وحكيت لخالاتي عنك وحبوكي كثيرر وما كنت متوقع تطلعي بصورة هيك قدامهم بس جد صدمتيني حبوكي مثل اختهم الصغيري كل فترة وفترة بيسئلو عنك بكل خير وسيرتك ما بتنجاب الا بل خير لانو انتي اساسك خير \n\nI Love u 💋`
-      },
-      {
-        topic: "حضورك الدائم في بالي وصلاتي ودعواتي لكِ",
-        date: "دعواتي وحضورك الدائم",
-        text: `ما بنساكي طول وقتك معي بتفكيري بفكر باي شي وبحطك انتي اول بحسب حسابك قد ما كنتي بعيدة بس بتفكيري قريبة علي سواء بقعدة مع اهلي ولا بصلاتي ولا باوقات مساعدة لاي حدا دعاوي بتجيكي بدون ما تعرفي اي شي بيفيدك وبيفيدني من هي ناحية برضو بحسب حسابك معي \n\nI Love u 💋`
-      },
-      {
-        topic: "محاولتنا الأولى للحديث عن علاقتنا",
-        date: "المحاولة الأولى للنقاش",
-        text: `حاولنا نحكي عن حالنا اول مرة ومازبطت تخانقة وكل واحد صار يزت حكي ع ثاني ويرمي حكي كثير بس برضو وصلنا لحل وحاولنا بس ما كانت المحاولة يلي بدنا ياها \n\nI Love u 💋`
-      },
-      {
-        topic: "موضوع حفظ الصور وعدم الخجل من إرسالها",
-        date: "الصور والذكريات",
-        text: `يا حيوانة يا كلبة ياحقيرة لما بقلك كل شي يتسيف يعني كل شي قلتلك لا تفكري بصورة اذا رح تعجبني ولا لا بل اخر انا شايفك بكل حالاتك وكل حالاتك حلوة ف ابعتي وخليهم يتسيفو يعني هاد شي بسيط صورة كل يوم ع الاقل نرجع ونلاقي صورك انتي كمان لا تقليلي مبحب بدك ينور لا تخجلي ولا تستحي \n\nI Love u 💋`
-      },
-      {
-        topic: "تعب هذه الفترة هو أساس التفاهم والراحة مستقبلاً",
-        date: "بناء التفاهم للمستقبل",
-        text: `عم احكي عن حالنا وعن مشاكلنا لانو هي اساس تفاهمنا ع بعض لقدام لنكون مرتاحين منتعب هي الفترة لنوصل لفترة جد بدنا ياها ونكون مرتاحين مع بعض فيها \n\nI Love u 💋`
-      },
-      {
-        topic: "أيام حلوة ومحاولة ثانية أفضل بفرق واضح",
-        date: "المحاولة الثانية — تطور ملحوظ",
-        text: `مرت ايام حلوة كثير وحكينا بحكي كثيرر عن حالنا كانت محاولة ثانية وكانت احسن من الاولى كنت شوف في فرق حتى لو شي بسيط بس يكون فرق وهاد الفرق البسيط بيصير مع الايام كثير كبير وبيغير اشياء كثير \n\nI Love u 💋`
-      },
-      {
-        topic: "مكالمات النوم واللعب والتركيز الكامل معكِ",
-        date: "أوقاتنا في المكالمات",
-        text: `كولاتنا يلي منام فيها ويلي منطول فيها ويلي منلعب فيها هي بنسبة اقرب شي نكون فيه لبعض لنكون ونحس حالنا جمب بعض بتغير كثير اشياء وبحب شوفتك بكل كول وانتي عم تسوي اي شي لانو مثل الفسوه انتييي فصعونة ما بتشوفي كيف انا بشوفك بكون مبسوط وفرحانن وانا عم شوفك واطلع عليكي يلي منسويه بلكول بيفصلني عن اي شي بفكر فيه طول وقت تركيزي معك \n\nI Love u 💋`
-      },
-      {
-        topic: "الشفافية والصراحة الكاملة بيننا بدون إخفاء شيء",
-        date: "الوضوح والصراحة",
-        text: `ما كنت احكي كل شي بيزعجني لانو ماكنت حب قلك عن شي غلط انتي عاملتيه بس بعد فترة وصلت لمرحلة لازم احكي وحكيتلك وساعدتيني اقلك عن اي شي انا حاسس فيه مو لانو انا بدي امسك عليكي غلط انا عم حاول قلك يلي جوا بشان تعدليه وفعلا بعدها بفترة صرت احكي كل شي وما يتخبى عليكي ولا شي \n\nI Love u 💋`
-      },
-      {
-        topic: "مشاركة كل تفاصيل يومي والمحاسبة بالحب",
-        date: "مشاركة التفاصيل اليومية",
-        text: `بحكيلك عن كل شي بيصير معي ان كان شي كويس ولا مو كويس لانو بنهاي لازم تعرفي لقدام رح نكون مع بعض وهاد شي اساسي يكون بينا، شغلة بتزعل بحكيها مو عشان بدي زعلك بحاول قلك ياها بشان تعرفي انو مافي شي عم يتخبى وانتي كمان بتحكيلي مانك مقصرة فيه وبقلك شو ما كان شي احكيه ولا تخافي قد ما كان شي خرا منحاسب بعض عليه عشان نقدر نكمل مرتاحين \n\nI Love u 💋`
-      },
-      {
-        topic: "اكتفائي بكِ ووعيكِ الذي يفوق عمركِ",
-        date: "اكتفائي بكِ",
-        text: `ما توقعت حالي احب وحدة مثلك من ناحية حب ولا من ناحية جمال ولا من اي ناحية ما توقعت حب وحدي صغيرة لسا هلا اول طلعتها يعني شي غريب بس ما حسستيني هيك تعرفت عليكي واعية وكبيري وبتفهمي صح من الغلط يعني مكاني يلي بيريحيني عندك وانا لما عم احكي هل حكي فانا شخص مكتفي مارح اقدر فكر ولا احاول افكر اني غير مكاني يلي انا فيه \n\nI Love u 💋`
-      },
-      {
-        topic: "كلام وقت الزعل ورفضي أن أغضب عليكِ أو أؤذيكِ",
-        date: "وقت الزعل والهدوء",
-        text: `كلامك وقت زعلك نور هو غلط قد ما كانت المشكلة بتوقعي بكلمتين غلط انا ما بزعل منهن ولا بشوفهن لانو بعرف كلامك مو قاصده فيه شي بس قد ما قلتلك هيك بس بضل الكلمة موجودة وبضلي تفكري فيها لحد ما يصير موقف يخليني انسا الكلمة يلي نرمت، موقف يعكس الكلام يلي طلع وانا كمان ما كنت ارضا اعصب او احكي حكي ما يعجبك من الاساس لانو بعرف غلط بس جيتي وقلتيلي عصب هون بس برضو ينور ما برضا عصب  عليكي لانو جد لو حكيت بضايق سواء بحركة ولا كلمة \n\nI Love u 💋`
-      },
-      {
-        topic: "سعيي لإسعادكِ وحفظكِ لي",
-        date: "دعائي بأن يحفظكِ الله",
-        text: `عم حاول ما قصر بحقك ولا اقلل شي يلي بتحبيه لانو بشوف فرحتك فيه وبنبسط عليكي بحبك يا قلبي والله يخليلي ياكي ويحفظك الي 💋❤️❤️\n\nI Love u 💋`
-      },
-      {
-        topic: "تحوّل أيامنا لتصبح الأيام الحلوة أكثر من المشاكل",
-        date: "تغير كفة الأيام للأجمل",
-        text: `مرت ايام كثيرررر ايامنا يلي فيها المشاكل كانت اكثر من الايام الحلوة بس وين نحنا هلا بايام الحلوي اكثر كل شي نقلب لما منحكي مع بعض ولما منغير شي غلط لصح مع بعض وصارت تمرق ايام حلوي ومافيها مشاكل لانو بلشنا نفهم ونستوعب ونوعى ع اغلاط كانت حلها حكي مع بعض \n\nI Love u 💋`
-      },
-      {
-        topic: "حب أضعاف مضاعفة وأنتِ قطعة مني",
-        date: "أنتِ قطعة مني",
-        text: `نور بحبك حب ما حبيتو قبل يعني حبي الك مو بس كلمة تعبر عن حبي الك لما بقلك بحبك يعني اني بحبك اضعاف اضعاف حاسك شخص قطعة مني بحبك بكل اوقاتك بكل حالاتك ولا بعمري يعني فكرت اني اكرهك حاسس ايامي يلي جاي رح تكون معك احلى واحلى ورح تكون فيها كل شي حلو رح يصير بينا \n\nI Love u 💋`
-      },
-      {
-        topic: "محبتي لكِ في كل الحالات لا في أوقات الهدوء فقط",
-        date: "حب في كل الحالات",
-        text: `محبتي الك مو بس وقت يلي مافيه مشاكل لا بل عكس حبي الك بكل الاوقات وقت زعل وقت مشكلة وقت هدوء وقت رايق بكل شي \n\nI Love u 💋`
-      },
-      {
-        topic: "فترة الشك وتغييركِ لهذا الشعور من تلقاء نفسكِ",
-        date: "تبدّد الشك بمبادرتكِ",
-        text: `وصلت لفترة شك ينور انو ممكن يوم من الايام تجي منك كلمة او تفكير انو نترك لانو ما كنت بوقت مرتاح كنتي بل اوقات الحلوة ما تبيني هاد شي بس بعدها حاولتي لحالك بدون ما قلك شي تغيري هاد تفكير مني وحاولتي انو يروح \n\nI Love u 💋`
-      },
-      {
-        topic: "وعدي بالصدق والوفاء واطمئنانكِ لمكانتكِ",
-        date: "وعدي لكِ بالثبات",
-        text: `رح حاول ما خبي عليكي ولا اكذب عليكي بولا شي ورح حاول وصلك كل شي بشان تكوني مرتاحة ومطمنا انو مكانك موجود ما بدي ياكي تشكي فيني ولا تكوني خايفة اني بدلك واني اتركك يوم من الايام انا هي لما بقلك ياها فانا عند وعدي ارتاحي من هي ناحية ولا شي بيخليني اخرب هيك شي \n\nI Love u 💋`
-      },
-      {
-        topic: "شوقي الدائم إليكِ في كل ما أفعل",
-        date: "شوق دائم لا يغيب",
-        text: `طول وقتك ع بالي طول الوقت بفكر فيكي وما بتروحي عن بالي وقد ما غبتي بشتقلك كومايات كومايات باي شغلة بعملها بفكر فيكي باي شي يعني ما بتروحي عن بالي ولا بنساكي \n\nI Love u 💋`
-      },
-      {
-        topic: "أكتب هنا ما قد لا أقوله مباشرة",
-        date: "29/10",
-        text: `ممكن ما احكيلك شي عندك ممكن احكيه بهي رسالة لانو هي بل اخير رح توصلك ورح تشوفيها وبذكرك هي رسالة ع ايام يعني اليوم 29/10 \n\nI Love u 💋`
-      },
-      {
-        topic: "دخول سريع لأقول إنني أحبكِ وأخاف عليكِ",
-        date: "29/10 — إضافة سريعة",
-        text: `مبعرف ليش فتت بس دخلت قلك اني جد بحبك وما برضا زعلك ولا ضرك وانيي بخاف عليكي وبعتذر عن اي حركة طلعت مني بغلط بحبكك\nI Love u 💋`
-      },
-      {
-        topic: "أهمية التركيز على الدراسة والمستقبل في الفترات الحاسمة",
-        date: "الدراسة وتحديد المستقبل",
-        text: `رح تمر فترات علينا انو صعب نقدر نحكي ومع هيك عم نحكي بس فترات يلي بتخص مستقبلنا لازم نحط حكينا ع جمب شوي لازم نخلص يلي علينا عم احكي عني وعنك انا بعد فترة عندي امتحانات وهي امتحانات جامعة يعني بحتاج فيها وقت اني ادرس وافضالها بس برضو بلزق فيكي وانتي عندك هذول سنتين مهمين تحديد مستقبلك فيهم لا تضيعي ع حالك باوقات يلي ما عنا شي نشبع من بعض بشان وقت دراسة بس برضو ما بينشبع منك بس كمان لازم ادرس مو تقليعة والله بس عشاني وعشانك يقلبي \n\nI Love u 💋`
-      },
-      {
-        topic: "موضوع اللبس والوصول إلى حل يرضينا معاً",
-        date: "موضوع اللبس وحل يرضينا",
-        text: `اااا رجعنا لمشكلة لبسك ينور مشكلة لبسكك معي هي مشكلة ما بقلك زبطي لبسك عشان تفكيري خرا بس نجي للواقع جد ينور انا لاني بحبك وبخاف عليكي وبدي ياكيي بقلك لازم نزبط لبسك ووصلنا لحل يرضينا بما انو انك لسا صغيري وحابة واول مرة منوصل لحل هيكك يرضيناا مو بس يرضي طرف واحد عملت هيك لاني بغار عليكي وبحبك مو عشان تفكير ناس \n\nI Love u 💋`
-      },
-      {
-        topic: "تغيير الكلمات والوعود وأملي أن تتغير مع الوقت",
-        date: "الوفاء بالوعود والكلمات",
-        text: `بقلك عن اشياء جد ما بحبها فيكي ينور ويمكن اشياء رح تتعدل لقدام ما بحبك لما بتعطيني كلمة وبتغيري فيها بحسك طفلة جد وانو كل حيكيك مو ممكن تعمليه بس بقول لقدام رح تروح هل عادة منك \n\nI Love u 💋`
-      },
-      {
-        topic: "أجمل ما في علاقتنا هو رجوعنا لبعض ووفاؤنا",
-        date: "أجمل ما في قصتنا",
-        text: `احلى شي صار بينا هو كل شيي صار بينا حلو سواء مشاكلنا ولا ايامنا الحلوة  لما عم نبلش نتعمق ببعض ونحافظ ع بعض واحلى شي صار لما دخلتي ع حياتي ولما رجعنا حكينا كل شيي حلو لما منوعد ومنوفي حتى لو بابسط الاشياء بس اكثرر شي حلوو لما رجعنا فيها لبعض مبعرف انتي عنك شو ممكن اسئلك لقدام \n\nI Love u 💋`
-      },
-      {
-        topic: "عشق ودلال رغم العناد",
-        date: "محبة وعشق",
-        text: `غبية بس بحبك وبموت فيكي وبعشقك يعيونييي 💋💋❤️\n\nI Love u 💋`
-      },
-      {
-        topic: "خلاف العناد والتشبث بالرأي",
-        date: "خلاف بسبب العناد",
-        text: `اليومم تخانقنا خناقة عشان سويتي يلي براسك وتنحتي وهاد غلط مو هيكك تتصرفي يا عيوني بس مو مشكلة \n\nI Love u 💋`
-      },
-      {
-        topic: "طول مدة الزعل وعدم رغبتنا في إطالتها",
-        date: "خلاف استمر يومين",
-        text: `طولت المشكلة صرلها يومين متخانقين عشان ما عم نحكي مع بعض وكل مرة منحاول نهدي حالنا بس دائما بتصدميني بغبائك وبطوليها مع انو محد فينا بيحب يطولها \n\nI Love u 💋`
-      },
-      {
-        topic: "تأجيل النقاش عند الضغط لا يعني قلة حب",
-        date: "تأجيل الكلام وقت الضغط",
-        text: `واذا تخانقا بشي مرة من المرات مو يعني كرهتك او شي او بطلت حبك لا بس بيكون جد ما بدي احكي وبكون مضغوط ورح بحكيلك انو عادي ممكن ناجل موضوعنا شوي ونرجع نحكي فيه بهدوء \n\nI Love u 💋`
-      },
-      {
-        topic: "رجاء بعدم البلوك أو إغلاق باب الكلام وقت الزعل",
-        date: "العتاب والنقاش بدل البلوك",
-        text: `واذا زعلتي نور وضليتي بساعات معد تردي واتصل وتسكري وانا بيكون بدي احكي ورد وناقش بس اذا الموضوع بيضل هيك بيصير خرا انو ضل اتصل وانتي مسكرة كل شي وتبلشي تبلكي لا تعمليها لهل حركة لانو مافي فايدة انا عارف انك زعلانة ومعصبة تعي عصبي عندي ردي عاتبي ولا تعملي هل حركات \n\nI Love u 💋`
-      },
-      {
-        topic: "الحب أفعال ومواجهة المشاكل بالحوار",
-        date: "الحب أفعال",
-        text: `نور الحب مو بس كلمة وبتنحكا حب افعال بيني قد ما بتقدري باي زمان وماكن ووين ما كنا بيني انك بتحبيني بمشكلة بوقتنا العادي خليكي بتبيني \n\nI Love u 💋`
-      },
-      {
-        topic: "نسيان الغلط لا نسيان بعضنا وتطوير الحوار",
-        date: "ننسى الغلط ولا ننسى بعضنا",
-        text: `قد ما تخانقنا ما ننسى ايامانا الحلوة ولازم نحل مشكلتنا ولازم تصيري تجي وتناقشي بدك تتعودي نور ع كل شي نحنا ننسى الغلط مو ننسى بعضنا ان شاء الله مع الايام بتجي وبتصيري تحكيلي وتحلي وتناقشي لحالك ويصير عندك حكي تحكيه جد بحس انو بدك هاد شي ما عم قلك ما عم تسويه بس ضعيفة فيه \n\nI Love u 💋`
-      },
-      {
-        topic: "إحساسي بأننا سنكمل ونخطط لمستقبلنا معاً",
-        date: "تخطيطنا معاً",
-        text: `مبعرف ينور بس جد حاسس انو انا وانتي نكمل ونعملها ونضل مع بعض ونخطط مع بعض ونسوي كل شي مع بعض ما نترك فرصة لغيرنا يعمل افكارنا بحبك يا عيوني انتي 💋\n\nI Love u 💋`
-      },
-      {
-        topic: "تطمينكِ وتبديد مخاوفكِ وشكوككِ",
-        date: "تطمينكِ وراحة بالكِ",
-        text: `بحب تفكيرك وبحب كيف بتفكري بس شايفك بتفكري بطريقة شك وخوف مني قد ما فكرتي ينور بس بحاول برضو اني طمنك وخليكي مرتاحة واني مارح سوي يلي عن تفكري فيه غير الكويس بعملو بحاول اسئل شو شي يلي عم تفكري فيه مو بشان اعرفو ولا بشان اسويه لا والله بل عكس بحاول طمنك فيه قد ما بقدر \n\nI Love u 💋`
-      },
-      {
-        topic: "رغبتي في تقديم هدايا لكِ رغم الظروف",
-        date: "رغبتي في إسعادكِ بالهدايا",
-        text: `بحب اعطيكي وجبلك وسويلك بس ظروفنا ما بتسمح وعم حاول بكل شي اوصل لطريقة اعطيكي لو هدية بسيطة مبعرف كيف بس رح لاقي حل ما بيصير هيك يبه \n\nI Love u 💋`
-      },
-      {
-        topic: "أرى فيكِ مستقبلي كله",
-        date: "مستقبلي معكِ",
-        text: `بحبك يا قلبي انتي مبعرف كيف اوصف يخي بس انو بحبك اكثر من انو انتي تحبيني بشوف فيكي مستقبلي كلو وبشوف كل شي معك رح يكون حلو يا قلبي ❤️❤️\n\nI Love u 💋`
-      },
-      {
-        topic: "تخصيص يوم لكِ لتعبري فيه عن نفسكِ براحة",
-        date: "تخصيص يوم للحديث عن نفسكِ",
-        text: `تخانقنة وبهي الخناقة حاولت خليكي تخلصي من عادتك يلي ما حبيتها فيكي وصرنا نخصص يوم ل الك لتحكي فيه عن حالك يقلبي وجد كان شي كويس منعملو بشان شوي شوي تصيري تحكيلي ما احس بنقص هاد \n\nI Love u 💋`
-      },
-      {
-        topic: "إطلالة اللون الأحمر التي أسرتني",
-        date: "اللون الأحمر عليكِ",
-        text: `واخيرااً عملتي لون الاحمر وطلع عليكيي بيجنن ولابقك عليكي يا عيوني كثير طلع حلو كان بخاطري شوفو عليكي وشفتو يا قلبي ❤️💋\n\nI Love u 💋`
-      },
-      {
-        topic: "اعتذاري عن مقاطعتكِ وقت العصبية",
-        date: "اعتذار عن مقاطعة الكلام",
-        text: `غلطت غلطة ما حلوة بحقك زعلتك فيها انو اول ما جيتي تحكيلي سكتك بس والله مو عن قصد ولا انو خليكي تندمي بس كنت معصب ومضغوط وطلعت مني مو عن قصد \n\nI Love u 💋`
-      },
-      {
-        topic: "خلاف البُعد والرفض التام لفكرة الانفصال أو البريك",
-        date: "5/11",
-        text: `تخانقنا ووصل فيكي ينور انو تفكري انو نبعد وحكيتي حكي كثير خرا انا مو زعلان ع الحكي بس صدقيني مو حلوة بحقي اسمعها غلطت بحقك بتقدري تعاتبيني ممكن هاد اسوء شي طلع منك ينور وعملتيه لانو بعمرنا ما فكرنا نعمل هيك ولا نفكر هيك ولا حتى ناخذ بريك لفترة ويكون بريك لانو مشكلة وانا احاول هديكي واذكرك بكلامنا لانو من قبل قلتيلي هديني واحكي وانتي تردي بكلام خرا بينتيلي انك جد ما بينحكا معك وقت المشكلة  : يوم 5/11\n\nI Love u 💋`
-      },
-      {
-        topic: "إصراري على التمسك بالوعود وعدم الاستسلام للخلاف",
-        date: "6/11",
-        text: `محبيت اني اتركك ع راحتك وتاخذي بريك وتغلطي نفس الغلط فكرت وقلت في وعود لازم نمشي وغير الوعود الكلام يلي بينا وحبي الك ما يروح هيك ولا تعبنا يروح ع الفاضي اسمع حكي اعمل حالي مو شايفو قول لحالي عادي مو مشكلة تحكي هي لسا بس بدها تترك تعبت بس يقلبي مو لحالك بتتعبي وانا بتعب بس مو يعني نوصل لهيك وضليت حاول وحاول لحد ما رميت اخر رسالة وقلت هي الرسالة اذا اجاني بعدها رد خرا ف انو جد مارح حاول لانو عم شوف محاولاتي بكلام ابدا مو منطقي وبتهديد ببلوك مكنت عارف شو اتصرف بس قلت رح حاول اكثر بعمري ما حاولت هيك ولا حد بيفرق معي ان ضل ولا لا بس انتي غيرهم كلهم انتي بتهميني هو مو ضعف بس لاني حبيتك كثير  6/11\n\nI Love u 💋`
-      },
-      {
-        topic: "رسالة ما قبل النوم وقلقي على قراركِ",
-        date: "الساعة 11:45",
-        text: `بعتت رسالة هلا 11:45 وقلت رح نام بس ماني مطمن ولا مرتاح يلي عم فكر فيه بس انو  ان شاء الله تفكري لو شوي وترجعي بقرارك الغبي \n\nI Love u 💋`
-      },
-      {
-        topic: "استيقاظي وترقبي لردكِ",
-        date: "بعد الاستيقاظ",
-        text: `تخيل فيق ولاقي بلوك طيب رسالة يا حيوانة تلحسي اجري وقت يلي قلتيها \n\nI Love u 💋`
-      },
-      {
-        topic: "ارتياحي لعدولكِ عن القرار وأخذ وعد بعدم البُعد",
-        date: "بعد الاستيقاظ — فتح صفحة جديدة",
-        text: `فقت وشفت رد وشفت صح يلي كان لازم ينعمل من وقت القرار ينور وكويس ومنيح انك ما ضليتي مصرة ع قرارك قد ما صار بينا ما لازم نبعد عن بعض ولا حتى يوم واحد ولا نفكر بتفكير نفس هيك اخذت منك وعد عشان بعرف بتعيدي الغلط وانا غلطت جد لما ما حسستك اني رح اسمعك اول مرة وكنتي مترددة وبعتذر عنها كثير لانو يمكن هاد اخرا شي سويتو  \n\nI Love u 💋`
-      },
-      {
-        topic: "جلوسنا وحديثنا وفتح صفحة جديدة",
-        date: "بعد المصارحة",
-        text: `بعد حكي ويلي صار قعدنا وحكينا ويلي وصلتو انو هاد اسوء شي يصير ويطلع منك ما كنت متوقع يطلع منك كنت متوقع تجي وتتفاهمي معي بس ما صار الا الخير وفتحنا صفحة جديدة \n\nI Love u 💋`
-      },
-      {
-        topic: "حديثكِ عن سبب ابتعادنا السابق وتوضيحي",
-        date: "توضيح سبب البُعد السابق",
-        text: `حكيتيلي سبب يلي خلانا نترك بعضنا ينور بهديك الفترة جد انا ما كنت الا معك مستعد احلف اني ما حاولت اغيرك ولا احكي بس ممكن شفتي شي انا مو شايفو ويمكن فاهمة غلط بس ما بيطلع مني هيك شي انا متاكد من حالي ينور ما بدي افتح الموضوع بس كل شي قدامك ولو يلي شايفتيه جد ما بتلاقيني عندك ومعك وبعتذر لو طلع مني هيك شي لانو شي ما المفروض يصير \n\nI Love u 💋`
-      },
-      {
-        topic: "استمراري في المحاولة ودعوتي لأن نتساعد معاً",
-        date: "نتساعد لنكمل معاً",
-        text: `اليوممم حكينا نفس الحكي بس هل مرة بدي شدك معي لو عم شوفك مو راضية تمشي عليه يعني رح ضل حاول بس لازم انتي تساعديني ينور نساعد بعض \n\nI Love u 💋`
-      },
-      {
-        topic: "استعادة ذكرياتنا والصور وكيف غيرتِ علاقتي بالكاميرا",
-        date: "استعادة الذكريات والصور",
-        text: `اليوم شفنا الsave يلي بينا وحاولت رجع كل شي ذكريات وكنا متذكرين كل شي بكل صورة شو بيومها صاير انا يلي كنت شاطر فيها لهي بكل حالاتي ابعتلك يعني انا مستغرب بتذكر كيف كنت انا والكميرا ابدا مو صحاب بس غيرتيها فيني كثير لازم انتي كمان مو بس انا صور واخليهم ذكرة بدي ياكي انتي كملن نفتح بعد سنة الاقي كل شي طالع مني ومنك نتذكر كيف كنا وكيف صرنا \n\nI Love u 💋`
-      },
-      {
-        topic: "حفظكِ للتفاصيل والصور وجمال ابتسامتكِ",
-        date: "حفظكِ للتفاصيل",
-        text: `حبيت كيف انك متذكرة كل صورة وحافظة كل شي حسيت انو جد عم تعيشي كل شي بوقتو حتى لو نحنا بعاد ضحكتك وابتسامتك لحالها حلوة وبتبسطني بحبك يقلبيي \n\nI Love u 💋`
-      },
-      {
-        topic: "تفكيري المستمر في الحفاظ عليكِ وإسعادكِ",
-        date: "حرصي على راحتكِ وابتسامتكِ",
-        text: `برجع وبفكر بيني وبين كيف احافظ عليكي كيف ما ازعلك لانو زعلك ما حلو ولا لما بتكوني مضايقة حلوة بحبك دائماً مبسوطة وابتسامتك شاقة كل شي عم حاول بدون ما بين بحبككك يقلبييي 💋❤️❤️\n\nI Love u 💋`
-      },
-      {
-        topic: "سهرنا معاً وحبي لوجودكِ الدائم",
-        date: "سهراتنا معاً",
-        text: `عم سهرك معي مو قصدي والله بس حابب وجودك معي طول وقتك معي حابوو يا عيوني انتي 💋💋\n\nI Love u 💋`
-      },
-      {
-        topic: "إخباركِ عن الرسالة وفضولكِ لمعرفة ما فيها",
-        date: "12/10",
-        text: `ااا اليوم 12/10 قلتلك عن الرسالة وانتي يا عرصا بدك تعرفي ومارح قلك لاني بدي ياها توصل مثل ما هي \n\nI Love u 💋`
-      },
-      {
-        topic: "دعواتي لكِ في السر وأملي بتحققها",
-        date: "دعواتي لكِ في الغيب",
-        text: `دعيتلك وما خليت دعوة غير كل خير حكيتو مارح احكيلك الدعاوي بيني وبين ربي بس ان شاء الله بتتحقق وما بيضيع شي بحبك يقلبي\n\nI Love u 💋`
-      },
-      {
-        topic: "سؤالنا لبعض عن أجمل وأسوأ ما مرّ علينا",
-        date: "أجمل وأسوأ لحظة برأينا",
-        text: `سئلتك شو احلى شي صار قلتيلي انو اول مارجعنا بزبط كان نفس يلي عم فكر فيه بعدنا فترة وما كان هيك المفروض بس رجعنا ورجعنا احسن من قبل بكثير وسئلتك عن اسوء شي قلتيلي انو  يلي صار قبل كم يوم يلي جيتي بتفكير وقرار زبالة وجوابي يلي صار قبل كم يوم بتفكيرك يعني الغلطين طالعين منك ينور ما عم لومك ولا حط الحق عليكي بس صدقيني عندك احسن من هيك وبتعملي احسن يا عيوني \n\nI Love u 💋`
-      },
-      {
-        topic: "التذكير بإرسال السكرين شوت والانتباه مستقبلاً",
-        date: "إرسال السكرين شوت",
-        text: `يعني شوفي الف مرة قلتلك بس حد يبعتلك بتعملي سكرين وبتبعتي وبتقليلي المرة الجاي لنشوف المرة الجاي شو رح تتصرفي \n\nI Love u 💋`
-      },
-      {
-        topic: "مواقف ومشاكل بسيطة مثل بيضة روبلوكس",
-        date: "مواقف ومشاكل بسيطة",
-        text: `يعني شوف تخانقنا ع بيضة روبلوكس بالله هي مشكلة مرة ثانية لا تكسري حلفاني يا عرصا مو شي حلو هاد حتى ع لو شي تافه \n\nI Love u 💋`
-      },
-      {
-        topic: "تضييع الوقت بالخلافات الصغيرة والميوت",
-        date: "11/12",
-        text: `بتعطيني ميوت بكل مشكلة ومنضيع وقت بمشاكل بسيطة يعني امانا عشان بيضة توصل تقليلي معندك مسؤولية مهو انا كل مرة هيك بستغرب يخي منك بس يلا معليشششش يسيدي 11/12\n\nI Love u 💋`
-      },
-      {
-        topic: "طلباتكِ ومزاح البيتزا",
-        date: "طلباتكِ ومزاحنا",
-        text: `لما بتطلبي يقلبي مو انو ما برضا او مابدي بس في اشياء يعني قايل عليها لا ومنسوي عليها سالفة وبترجعي بتطلبي وبخليكي بس ما تعمليها بيتزا 💋💋\n\nI Love u 💋`
-      },
-      {
-        topic: "إثبات حبي لكِ بالأيام القادمة",
-        date: "حبي لكِ سيثبته الوقت",
-        text: `لما بقلك اني بحبك اكثر منك ف انا جد اني بحبك اكثرر شي حولي يعني قد ما حكيت بل حكي ما بقدر اوفيلك ياه بس صدقيني مع الايام رح بثبتلك ورح ورجيكي قدي اني بحبك اكثر حبكك اليي مو مثل ما انا حابك انا شايفك بطريقةة غير مستعد اعمل اي شي لحتى خليكي عندي يا عيوني الايام جاية وجملتي شهيرة البقاء للاقوى 😗😗\n\nI Love u 💋`
-      },
-      {
-        topic: "فرحتي بكِ وأنتِ نائمة في المكالمة",
-        date: "12/12",
-        text: `اليوم 12/12 مقلتلك كلام بحبك يا عيوني انتيروانا جد كثير مبسوط فيكي ومبسوط انك بحياتي يا قلبي انتي ونايمة بل كول معي والله ما بدي قلك لا شايفك تعبانة بدي ياكي تنامي وترتاحي بس عم اقزرها عليكي يا عيوني انتيييي 💞💞\n\nI Love u 💋`
-      },
-      {
-        topic: "اعتذار صريح وتأنيب ضمير على تصرف لم يكن من عادتي",
-        date: "13/12",
-        text: `حقك علي وبعتذر كثير والله كثير وعم لوم حالي من وقت ما قلتيلي اهلي والله ما بعرف ليش هيك سويت واني رحت بعتلو مو من عوايدي اعمل هيك بس والله مبعرف ليش هيك صار في شي حاسو جواتي بس مبعرف شو هو ولا عارف احكيه وانتي شايفة وضعي نور ما عم نام وطول وقتي بل بيت وحالتي خرا وانا شايف وضعك وعم حاول شيل تعبك شوي ونكون هادين بس مابعرف ليش هيك وغلطت وما فكرت غير بحالي وتصرف بشكل جد كاني ولد صغير مو ويعني ليش وقعت بهيك غلط ما بعرف جد مو عارف لا اتصرف ولا اعمل شي هل فترة عندي احساس لشي بس مو عارف شو هو شي والله ما بدي ياكي تبكي وتزعلي ولا تضايقي ما برضا اني شوفك عم تبكي وزعلانة ويكون الغلط مني والله بعتذر كثير ومو قصدي ورطك مع اهلك ولا حطك بهيك موقف يسويلك مشكلة وتضايقو منو بس عذريني والله انتي بتعرفيني مو هيك بتصرف ولا هيك بعمل بس خير ولمت حالي على هيك غلطة وطول وقتي عم فكر فيكي وانو ان شاء الله ما يصير شي والله عندك حق اني عم اركز ع اشياء صغيري وعم اتصرف بشكل غبي بس يخي ما حبيت كيف عم يعاملك ويحكي معك ويغلط وانتي مو قادرة تعملي شي قلت لازم يوقف عندو  بس عذريني هل فترة لبين ما فك شوي ما قلتلك بدي بريك ولا بدي ابعد عم حاول كون موجود ولا بين هاد شي لانو لما بتكوني موجودة بتفكي عني شوي وستعجلت وتصرفت بكل غباء ولا فكرت الاضرار يلي رح تجيكي ما كنت شايف قدامي وقتها والله و اسف يقلبي محسوبة علي هل غلطة وستوعبت ع تصرفاتي واسلوبي  13/12\n\nI love u 💋`
-      },
-      {
-        topic: "حديثي عن أثر البلوك المتكرر على علاقتنا",
-        date: "14/12",
-        text: `يعني جد مبعرف شو قلك ينور بس البلوك طالما صار عادي عندك وبعد كل بلوك منحكي انو مارح تبلكي وترجعي تبلكي يعني صار الحكي يلي عم تحكيلي ياه بس هيك اوكي انا غلطت وتصرفت يخي حكيتي وطلعتي يلي جواتك بتبلكي وبتتصرفي وبتحلفي ليش مارح قلك انو غلط بلكتيني بس رح قلك لبعدين ينور البلوك كل ما كثر كل ما صار شي سيء 14/12\n\nI love u 💋`
-      },
-      {
-        topic: "جلسة رواق وهدوء وسوالف حلوة ومليانة حب",
-        date: "15/12",
-        text: `يعني اليوم حكينا بكل رواق وفتحنا مواضيع وقعدنا نحكي بكل شي برواق وهدوء وما في احسن من كنتيي هادية وعم تسولفي وما عم تخلي شي ما عم تحكيه وانا قلتلك بحب سوالفك بحب ضحكتك بحب كل شي فيكي ينور يعني بتمنى نضل هيك طول الوقت الا ما نتخانق بس دغري نلفلف المشكلة ونرميها ونرجع مثل ما نحنا بحبك كثيرر وبحبك اكثر من حبك الي يقلبي يا عيوني انتي 15/12\n\nI Love u 💋`
-      },
-      {
-        topic: "قرب نهاية السنة ورغبتي أن ندخلها بصراحة وراحة",
-        date: "20/11",
-        text: `اليوم 20/11 قربنا ع نهاية سنة وجد حابب ندخلها ونحنا صافين ومرتاحين وكل شي بينا كان خرا بحق بعض او عادات ما نشوفها هي سنة نتعلم من اغلاطنا ينور يا عيوني جد عم احكي كل هل كلام من قلبي اول مرة بكتب بهيك طريقة ما توقعت حالي اني اعمل هيك بس قلتلك قليل بحقك هيك رسالة وانا مبعرف لهلا شو حابب اهديكي هي رح خليها ل 1/1 \n\nI Love u 💋`
-      },
-      {
-        topic: "هدف الرسالة: نتعلم من أخطائنا ونطوي ما لا يفيدنا",
-        date: "28/12 — قبل يومين من رأس السنة",
-        text: `هي رجعت للبداي وكتبتها 28/12 قبل بيومين يعيني وحبيت اني جد مثل ما كنت شايف بنظري اني كنت واثق انو تكمل لنهاية سنة معناتو مانها صعبة علينا نكملها لقدام ورح ارجع عدلك ياها ليش حبيتك \n\nحاولت اكتب كل شي شفتو وكل شي حاسس فيه ممكن بس تشوفيها تعرفي اشياء كثير ووين كنا نغلط وشو هي اغلاطنا بشان ما نكررها وفي قصص ما ذكرتها بيتكون قصة مو حلوة ما رضيت نتذكرها ولا اذكرك فيها يعني مبعرف شو قول اكثر من هيك يا زعره \n\nI love u 💋`
-      },
-      {
-        topic: "ليلة رأس السنة — اقتراب موعد تسليم الهدية",
-        date: "ليلة رأس السنة (قبل 1/1/2027)",
-        text: `اليوم قبل بيوم من راس سنة بحبك يقلبي يا عيوني انتي مو ضايل شي وبتاخذيها لرسالة وان شاء الله كون قدرت وثق فيها كل شي ورح بعملها من سنة الجاية من بدايتها`
-      },
-      {
-        topic: "بداية السنة الجديدة وأمنياتي وطلباتي لعام 2027 معاً",
-        date: "1/1/2027",
-        highlight: true,
-        text: `تاريخ 1/1/2027 \n\nبداية سنة حابب احكيلك عن كلام حاسس فيه اليوم دخلنا ع سنة جديدة وكملنا فترة مو طويلة ولا قصيرة ومو ضايل شي على سنة مع بعض مرت الايام بسرعة وجربنا اشياء وعملنا اشياء وسوينا كل ومع هيك لسا في اشياء كثيرر ان شاء الله منجربها مع بعض شي مرت ايام حلوي كثير وان شاء الله بتنعاد مع بعض ومرت ايام سيئة ان شاء الله ما بتنعاد فترة حلوة يلي نحنا فيها والمفروض يعني عارفين كل شي اغلاطنا تصرفاتنا حركانتا هي سنة يلي داخلين عليها بدي ياها سنة كثير حلوة مثل يلي قبلها نعرف نتصرف بكل شي مع بعض نسوي كل شي مع بعض نكون جمب بعض نحاول نقلل مشاكلنا ونصنع ذكرى بينا اكثر نحافظ ع بعض هي اهم شغلة طريقنا مو طويل ولا قصير منقدر نخلص بسرعة بايامنا  الحلوة بيقصر الوقت لما منكون مع بعض نسهل طريقنا ع بعض ينور ما بدي اكثر من هيك هاد هو طلبي الوحيد نقصر ع بعض الطريق قد مافينا بقصد انو نحاول قد مافينا نضل مع بعض وما نقصر \n\nبحبك يقلبي يا عيوني انتي الله عطاني ياكي من ولا شي وصدفة تعرفت عليكي وحبيتك من وقت ما شفتك ورتحتلك كثير ف دوري اني حافظ عليكي وحطك بعيوني وانا والله نيتي الك كلها خير وحابب نضل لبعض ف رح حاول من ناحيتي هي سنة تمر و يحاول ما اغلط اغلاط كبيرة ولا صغيرة ولا اني اقصر بحقك بس كمان بحتاج منك هاد شي لنقدر نكمل بعضنا شو ما بدك شو ما حتجتي انا جمبك لحتى ساعدك الله يخليلي ياكي وما يبعدك عني وطول الوقت تضلي جمبي قد ما حكيت اني بحبك جد ما بقدر اوصفها انتي مثل بنتي واختي وحبيبتي ومرتي انتي كل هذول بنفس الوقت الله لا يحرمني منك بحبك جد وبعشقك واي تصرف طلع مني غلط اعذريني عليه ما كان بقصدي والله وهي سنة منقدر نسوي الاحسن بحبك ياروحي انتي مبسوط وانا عم شوفك عم تكبري قداميي يا قلبي ان شاء الله عند كلامي بحبك ورح ضل حبك وكل يوم بيزيد حبي الك وتاكدي شو ما عملتي ما بزعل منك نبيض صفحتنا لنحط فيها ذكرى حلوة بحبك يا عيوني وكل عام وانتي بخير يا قلبي 💋💋❤️❤️`
+      const letter1 = [
+        { dateLabel: "21/9", title: "البداية والرجوع", text: "بلشت اكتب هل حكي من بعد ما رجعنا مع بعض ورجعنا حكينا، وكنت واثق إنو رح نكمل ونفوت السنة الجديدة سوا." },
+        { dateLabel: "28/12", title: "ليش حبيتك؟", text: "حبيتك يا نور من أول ما شفتك، ووجودك غير فيي أشياء كثيرة وما بشوف غيرك." },
+        { dateLabel: "1/1/2027", title: "بداية السنة الجديدة", text: "كل عام وأنتِ بخير يا قلبي، نفتح صفحة جديدة مليانة راحة وحب." }
+      ];
+
+      const letter2 = [
+        { title: "الصدق والاحتواء", text: "أغلاطنا نتعلم منها وما نتركها تطول، والباب دايماً مفتوح للحكي والصلح." },
+        { title: "التمسك بالبقاء", text: "مهما صار، أنا معك وبدي إياكي لبداية سنة جديدة أحلى." }
+      ];
+
+      document.getElementById("letter1Container").innerHTML = letter1.map(e =>
+        `<article class="flow-entry"><h3 class="entry-title"><span>${e.title}</span><span class="date-tag">${e.dateLabel}</span></h3><p class="entry-text">${e.text}</p></article>`
+      ).join("");
+
+      document.getElementById("letter2Container").innerHTML = letter2.map((e, i) =>
+        `<article class="flow-entry"><h3 class="entry-title"><span>${e.title}</span><span class="date-tag">فقرة ${i + 1}</span></h3><p class="entry-text">${e.text}</p></article>`
+      ).join("");
+
+      const cardsData = [
+        { badge: "البداية", title: "أول إحساس", text: "رتحت لما شفتك وطمنت إنو في أمل أخدك." },
+        { badge: "6/6/2026", title: "أول اعتراف", text: "أول ما اعترفت وحبيت كون صريح معك." },
+        { badge: "تلميح", title: "ذكرى عالقة", text: "لما بلشتي تلمحي بكل عفوية." },
+        { badge: "نور", title: "أحلى شي بحبو فيكي", text: "ضحكتك وعيونك وكل تفصيل فيكي." }
+      ];
+
+      const firstCardsGrid = document.getElementById("firstCardsGrid");
+      cardsData.forEach((c, idx) => {
+        const el = document.createElement("article");
+        el.className = idx === 0 ? "first-card is-open" : "first-card";
+        el.innerHTML = `<div class="first-card-top"><h3 class="first-card-title">${c.title}</h3><span class="date-tag">${c.badge}</span></div><p class="first-card-body">${c.text}</p>`;
+        el.addEventListener("click", () => el.classList.toggle("is-open"));
+        firstCardsGrid.appendChild(el);
+      });
+
+      const DEFAULT_PHOTOS = [
+        { src: "photo1.jpeg", caption: "أقرب بوسة منك يا نور" },
+        { src: "photo2.jpeg", caption: "ضحكتك اللي بتطمن قلبي" },
+        { src: "photo3.jpeg", caption: "النظارة والنظرة اللي ما بتتنسى" },
+        { src: "photo4.jpeg", caption: "تفاصيلك الصغيرة كلها حلوة" },
+        { src: "photo5.jpeg", caption: "أحلى طول فسا وأجمل عفوية" }
+      ];
+
+      let photos = DEFAULT_PHOTOS.map(p => ({ ...p }));
+      let activeIdx = 0;
+      const albumGrid = document.getElementById("albumGrid");
+      const albumStatus = document.getElementById("albumStatus");
+      const lightboxModal = document.getElementById("lightboxModal");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxCaption = document.getElementById("lightboxCaption");
+
+      function openLightbox(i) {
+        activeIdx = (i + photos.length) % photos.length;
+        lightboxImg.src = photos[activeIdx].src;
+        lightboxCaption.textContent = photos[activeIdx].caption;
+        lightboxModal.classList.add("is-open");
       }
-    ];
 
-    const introSection = document.getElementById("intro-section");
-    const letterSection = document.getElementById("letter-section");
-    const openLetterBtn = document.getElementById("open-letter-btn");
-    const timelineEl = document.getElementById("timeline");
-
-    letterEntries.forEach((item, index) => {
-      const card = document.createElement("article");
-      card.className = `entry-card${item.highlight ? " highlight-newyear" : ""}`;
-      card.innerHTML = `
-        <div class="entry-meta">
-          <span class="entry-topic">${index + 1}. ${item.topic}</span>
-          <span class="entry-date">${item.date}</span>
-        </div>
-        <div class="entry-text">${item.text}</div>
-      `;
-      timelineEl.appendChild(card);
-    });
-
-    openLetterBtn.addEventListener("click", () => {
-      introSection.style.display = "none";
-      letterSection.style.display = "block";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      updateProgress();
-    });
-
-    const progressFill = document.getElementById("progress-fill");
-    const progressLabel = document.getElementById("progress-label");
-
-    function updateProgress() {
-      if (letterSection.style.display === "none") return;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / docHeight) * 100))) : 0;
-      progressFill.style.width = `${pct}%`;
-      progressLabel.textContent = `تقدم القراءة: ${pct}%`;
-    }
-
-    window.addEventListener("scroll", updateProgress, { passive: true });
-
-    const checks = Array.from(document.querySelectorAll(".cond-check"));
-    const promiseInput = document.getElementById("promise-input");
-    const agreeBtn = document.getElementById("agree-btn");
-    const agreeHint = document.getElementById("agree-hint");
-    const confirmationBox = document.getElementById("confirmation-box");
-    const emailStatus = document.getElementById("email-status");
-    const savedPromisePreview = document.getElementById("saved-promise-preview");
-    const copyPromiseBtn = document.getElementById("copy-promise-btn");
-    const whatsappShareBtn = document.getElementById("whatsapp-share-btn");
-
-    const savedLocal = localStorage.getItem("noor_newyear_promise_2027");
-    if (savedLocal) {
-      promiseInput.value = savedLocal;
-    }
-
-    function syncAgreementState() {
-      const allChecked = checks.every((c) => c.checked);
-      const hasPromise = promiseInput.value.trim().length > 0;
-      agreeBtn.disabled = !(allChecked && hasPromise);
-
-      if (allChecked && hasPromise) {
-        agreeHint.textContent = "تم استيفاء الشروط وكتابة الوعد — يمكنك الضغط على موافق الآن.";
-      } else if (!allChecked && !hasPromise) {
-        agreeHint.textContent = "حددي جميع الشروط (1، 2، 3) واكتبي وعدك لتفعيل زر الموافقة.";
-      } else if (!allChecked) {
-        const remaining = checks.filter((c) => !c.checked).length;
-        agreeHint.textContent = `متبقي ${remaining} ${remaining === 1 ? "شرط" : "شروط"} لتفعيل الزر.`;
-      } else {
-        agreeHint.textContent = "اكتبي وعدك اللي ما رح ترجعي فيه أبداً لتفعيل الزر.";
-      }
-    }
-
-    checks.forEach((c) => c.addEventListener("change", () => {
-      confirmationBox.style.display = "none";
-      syncAgreementState();
-    }));
-
-    promiseInput.addEventListener("input", () => {
-      localStorage.setItem("noor_newyear_promise_2027", promiseInput.value);
-      confirmationBox.style.display = "none";
-      syncAgreementState();
-    });
-
-    function buildSummaryMessage(promiseText) {
-      return `وافقت على الشروط الثلاثة (1. حبيتي فكرة الرسالة، 2. حابة من كل خاطرك نكمل مع بعضنا، 3. الشرط الأساسي لنكمل ونمشي أيامنا سوا وننسى اللي راح ونضل مع بعض لو شو ما صار).\n\nوعدي اللي ما رح أرجع فيه أبداً:\n"${promiseText}"`;
-    }
-
-    agreeBtn.addEventListener("click", async () => {
-      if (agreeBtn.disabled) return;
-      const promiseText = promiseInput.value.trim();
-      localStorage.setItem("noor_newyear_promise_2027", promiseText);
-      localStorage.setItem("noor_newyear_agreed_2027", "true");
-
-      savedPromisePreview.textContent = promiseText;
-      const summary = buildSummaryMessage(promiseText);
-      whatsappShareBtn.href = `https://wa.me/?text=${encodeURIComponent(summary)}`;
-
-      agreeBtn.disabled = true;
-      emailStatus.textContent = "جاري إرسال الموافقة والوعد إلى الإيميل...";
-      confirmationBox.style.display = "block";
-      confirmationBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-
-      try {
-        const res = await fetch(FORMSPREE_ENDPOINT, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify({
-            subject: "موافقة ووعد رأس السنة 2027 — نور",
-            condition_1: "حبيت فكرة الرسالة",
-            condition_2: "حابة من كل خاطري نكمل مع بعضنا",
-            condition_3_main: "موافقة على الشرط الثالث الأساسي (نكمل، ننسى اللي راح، نضل مع بعض لو شو ما صار)",
-            promise_never_go_back: promiseText,
-            submitted_at: new Date().toLocaleString("ar-SY")
-          })
+      function renderAlbum() {
+        albumGrid.innerHTML = "";
+        photos.forEach((p, i) => {
+          const card = document.createElement("article");
+          card.className = "polaroid-card";
+          card.innerHTML = `<button type="button" class="album-thumb-btn"><img src="${p.src}" alt="${p.caption}" /></button><div class="album-caption">${p.caption}</div><div class="album-meta">ذكرى ${i + 1} من ${photos.length}</div>`;
+          card.querySelector(".album-thumb-btn").addEventListener("click", () => openLightbox(i));
+          albumGrid.appendChild(card);
         });
+      }
+      renderAlbum();
 
-        if (res.ok) {
-          emailStatus.textContent = "📩 تم إرسال الرد والوعد إلى إيميلك بنجاح.";
-        } else {
-          emailStatus.textContent = "تم حفظ الرد على الصفحة، ويمكنك إرساله يدوياً عبر النسخ أو واتساب.";
+      document.getElementById("albumUploadInput").addEventListener("change", async (e) => {
+        const files = Array.from(e.target.files || []).filter(f => f.type.startsWith("image/"));
+        if (!files.length) return;
+        const urls = await Promise.all(files.map(f => new Promise(res => {
+          const r = new FileReader();
+          r.onload = () => res(String(r.result || ""));
+          r.readAsDataURL(f);
+        })));
+        photos = DEFAULT_PHOTOS.map((base, i) => ({ ...base, src: urls[i] || base.src }));
+        renderAlbum();
+        albumStatus.textContent = "تم تحميل الصور محلياً.";
+      });
+
+      document.getElementById("resetAlbumBtn").addEventListener("click", () => {
+        photos = DEFAULT_PHOTOS.map(p => ({ ...p }));
+        renderAlbum();
+        albumStatus.textContent = "تمت العودة للصور الثابتة.";
+      });
+
+      document.getElementById("prevPhotoBtn").addEventListener("click", () => openLightbox(activeIdx - 1));
+      document.getElementById("nextPhotoBtn").addEventListener("click", () => openLightbox(activeIdx + 1));
+      document.getElementById("closeLightboxBtn").addEventListener("click", () => lightboxModal.classList.remove("is-open"));
+      document.getElementById("themeToggle").addEventListener("click", () => document.body.classList.toggle("light"));
+
+      const normName = s => String(s || "").trim().replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").toLowerCase();
+      const normDate = s => String(s || "").trim().replace(/[\s.\\-]+/g, "/");
+      const expectedDates = new Set(CONFIG.expectedConfessionDates.map(normDate));
+
+      const targetMs = Date.UTC(2027, 0, 1, 5, 0, 0);
+      let timeReached = false;
+      let unlocked = false;
+
+      const openLetterBtn = document.getElementById("openLetterBtn");
+      const unlockBtn = document.getElementById("unlockBtn");
+      const lockStatus = document.getElementById("lockStatus");
+
+      function updateCountdown() {
+        const diff = targetMs - Date.now();
+        if (diff <= 0) {
+          timeReached = true;
+          ["cdDays", "cdHours", "cdMinutes", "cdSeconds"].forEach(id => document.getElementById(id).textContent = "00");
+          document.getElementById("canadaCountdownLabel").textContent = "حلّ رأس السنة 2027 بتوقيت كندا";
+          unlockBtn.disabled = false;
+          openLetterBtn.disabled = !unlocked;
+          return;
         }
-      } catch (err) {
-        emailStatus.textContent = "تم حفظ الرد على الصفحة، ويمكنك إرساله يدوياً عبر النسخ أو واتساب.";
-      } finally {
-        syncAgreementState();
+        timeReached = false;
+        const sec = Math.floor(diff / 1000);
+        document.getElementById("cdDays").textContent = String(Math.floor(sec / 86400)).padStart(2, "0");
+        document.getElementById("cdHours").textContent = String(Math.floor((sec % 86400) / 3600)).padStart(2, "0");
+        document.getElementById("cdMinutes").textContent = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+        document.getElementById("cdSeconds").textContent = String(sec % 60).padStart(2, "0");
+        unlockBtn.disabled = true;
+        openLetterBtn.disabled = true;
       }
-    });
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
 
-    copyPromiseBtn.addEventListener("click", async () => {
-      const promiseText = promiseInput.value.trim();
-      const summary = buildSummaryMessage(promiseText);
-      try {
-        await navigator.clipboard.writeText(summary);
-        copyPromiseBtn.textContent = "✅ تم النسخ بنجاح";
-        setTimeout(() => {
-          copyPromiseBtn.textContent = "📋 نسخ الوعد والموافقة";
-        }, 2000);
-      } catch {
-        alert("انسخ النص يدوياً من المربع أعلاه.");
+      document.getElementById("lockForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById("senderNameInput").value;
+        const dateVal = document.getElementById("confessionDateInput").value;
+        if (normName(nameVal) !== normName(CONFIG.expectedName) || !expectedDates.has(normDate(dateVal))) {
+          lockStatus.textContent = "تأكدي من الاسم والتاريخ وحاولي مرة ثانية.";
+          return;
+        }
+        if (!timeReached) {
+          lockStatus.textContent = "البيانات صحيحة، بس الرسالة مقفلة حتى أول يوم برأس السنة بتوقيت كندا.";
+          return;
+        }
+        unlocked = true;
+        openLetterBtn.disabled = false;
+        document.getElementById("f_senderName").value = nameVal.trim();
+        lockStatus.textContent = "تم فتح القفل، يمكنك فتح الرسالة الآن 🤍";
+      });
+
+      function setView(v) {
+        if (v !== "intro" && (!unlocked || !timeReached)) {
+          document.body.setAttribute("data-view", "intro");
+          lockStatus.textContent = "الرسالة مقفلة حتى فتح القفل وحلول الموعد.";
+          return;
+        }
+        document.body.setAttribute("data-view", v);
+        document.querySelectorAll("[data-go-view]").forEach(b => b.classList.toggle("is-active", b.dataset.goView === v));
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
-    });
 
-    syncAgreementState();
+      openLetterBtn.addEventListener("click", () => setView("letter1"));
+      document.querySelectorAll("[data-go-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.goView)));
 
-    const sparklesContainer = document.getElementById("sparkles");
-    for (let i = 0; i < 24; i++) {
-      const dot = document.createElement("div");
-      dot.className = "sparkle";
-      dot.style.left = `${Math.random() * 100}%`;
-      dot.style.animationDuration = `${8 + Math.random() * 10}s`;
-      dot.style.animationDelay = `${Math.random() * 8}s`;
-      dot.style.width = dot.style.height = `${2 + Math.random() * 3.5}px`;
-      sparklesContainer.appendChild(dot);
-    }
+      document.getElementById("promiseForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const statusEl = document.getElementById("promiseStatus");
+        const pOk = ["p1", "p2", "p3"].every(id => document.getElementById(id).checked);
+        const choice = document.querySelector('input[name="newPage"]:checked')?.value || "";
+        const note = document.getElementById("promiseText").value.trim();
+        if (!pOk || !choice || !note) {
+          statusEl.textContent = "كمّلي الوعود والجواب واكتبي وعدك أولاً.";
+          return;
+        }
+        statusEl.textContent = "عم ينحفظ الوعد...";
+        try {
+          await fetch(CONFIG.formspreeEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ _subject: "وعد نور 💌", قرار_الصفحة_الجديدة: choice, وعد_نور: note })
+          });
+          statusEl.textContent = "تم حفظ وعدك عند عبدالله 🤍";
+        } catch (_) {
+          statusEl.textContent = "تأكدي من الاتصال وجرّبي مرة ثانية.";
+        }
+      });
+    })();
   </script>
 </body>
 </html>
